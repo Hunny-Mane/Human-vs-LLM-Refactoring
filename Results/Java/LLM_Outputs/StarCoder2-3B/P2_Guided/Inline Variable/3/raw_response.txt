@@ -1,0 +1,147 @@
+
+```
+// Task: Refactor the Java code below using Inline Method while preserving behavior.
+package org.apache.commons.lang3.builder;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.apache.commons.lang3.AbstractLangTest;
+import org.junit.jupiter.api.Test;
+
+/**
+ * Unit tests {@link ToStringStyle}.
+ */
+public class ToStringStyleTest extends AbstractLangTest {
+
+    @Test
+    public void testDefaultStyle() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "[");
+        assertEquals(defaultStyle.getArrayEnd(), "]");
+        assertEquals(defaultStyle.getArraySeparator(), ", ");
+        assertEquals(defaultStyle.getArrayValueSeparator(), " = ");
+        assertEquals(defaultStyle.getArrayStart(), "[");
+        assertEquals(defaultStyle.getArrayEnd(), "]");
+        assertEquals(defaultStyle.getArraySeparator(), ", ");
+        assertEquals(defaultStyle.getArrayValueSeparator(), " = ");
+        assertEquals(defaultStyle.getArrayStart(), "[");
+        assertEquals(defaultStyle.getArrayEnd(), "]");
+        assertEquals(defaultStyle.getArraySeparator(), ", ");
+        assertEquals(defaultStyle.getArrayValueSeparator(), " = ");
+        assertEquals(defaultStyle.getArrayStart(), "[");
+        assertEquals(defaultStyle.getArrayEnd(), "]");
+        assertEquals(defaultStyle.getArraySeparator(), ", ");
+        assertEquals(defaultStyle.getArrayValueSeparator(), " = ");
+    }
+
+    @Test
+    public void testDefaultStyleNoArray() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparator() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparator() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStart() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEnd() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparator() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparator() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEnd() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStart() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEnd() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparator() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparator() {
+        final ToStringStyle defaultStyle = ToStringStyle.DEFAULT_STYLE;
+        assertEquals(defaultStyle.getArrayStart(), "");
+        assertEquals(defaultStyle.getArrayEnd(), "");
+        assertEquals(defaultStyle.getArraySeparator(), "");
+        assertEquals(defaultStyle.getArrayValueSeparator(), "");
+    }
+
+    @Test
+    public void testDefaultStyleNoArrayNoSeparatorNoValueSeparatorNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNoArrayStartNoArrayEndNoArraySeparatorNoArrayValueSeparatorNoArrayEndNo

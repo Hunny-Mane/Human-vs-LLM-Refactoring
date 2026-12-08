@@ -1,0 +1,50 @@
+### Code Smells / Issues
+
+1. **Parameter Name Shadowing / Lack of Clarity**: In the `DoubleValuesSourceLeafComparator` constructor and the `getNumericDocValues` method, the parameter `LeafReaderContext context` shadows or mirrors Lucene's standard parameter names, but within `getNumericDocValues`, the parameters `LeafReaderContext context` and `String field` are actually unused (the method relies on the enclosing class's `source` field). However, more specifically related to the refactoring request, the constructor parameter `DoubleMultiValuesToSingleValuesSource source` in the outer class constructor shadows the class field `this.source`, requiring `this.source = source`. While standard in Java, using a more descriptive or distinct parameter name (or just making it explicit) improves readability.
+2. **Ambiguous Parameter Naming**: The parameter `enableSkipping` of type `Pruning` is somewhat misleadingly named (it takes a `Pruning` enum, not a `boolean`), but since this is dictated by the superclass `DoubleComparator`, we focus on the parameters we can safely rename without breaking subclass contracts (such as the `source` parameter in the constructor).
+
+Applying the **Rename Parameter** refactoring, we will rename the `source` parameter in the constructor of `DoubleValuesSourceComparator` to `doubleValuesSource` to clearly distinguish the incoming parameter from the instance variable `source`.
+
+### Refactored Java Code
+
+```java
+package org.hibernate.search.backend.lucene.lowlevel.comparator.impl;
+
+import java.io.IOException;
+
+import org.hibernate.search.backend.lucene.lowlevel.docvalues.impl.DoubleMultiValuesToSingleValuesSource;
+
+import org.apache.lucene.index.LeafReaderContext;
+import org.apache.lucene.index.NumericDocValues;
+import org.apache.lucene.search.LeafFieldComparator;
+import org.apache.lucene.search.Pruning;
+import org.apache.lucene.search.comparators.DoubleComparator;
+
+public class DoubleValuesSourceComparator extends DoubleComparator {
+
+    private final DoubleMultiValuesToSingleValuesSource source;
+
+    public DoubleValuesSourceComparator(int numHits, String field, Double missingValue, boolean reversed,
+                                        Pruning enableSkipping, DoubleMultiValuesToSingleValuesSource doubleValuesSource) {
+        super( numHits, field, missingValue, reversed, enableSkipping );
+        this.source = doubleValuesSource;
+    }
+
+    @Override
+    public LeafFieldComparator getLeafComparator(LeafReaderContext context) throws IOException {
+        return new DoubleValuesSourceLeafComparator( context );
+    }
+
+    private class DoubleValuesSourceLeafComparator extends DoubleLeafComparator {
+        DoubleValuesSourceLeafComparator(LeafReaderContext context) throws IOException {
+            super( context );
+        }
+
+        @Override
+        protected NumericDocValues getNumericDocValues(LeafReaderContext context, String field) throws IOException {
+            return source.getValues( context, null ).getRawDoubleValues();
+        }
+    }
+
+}
+```

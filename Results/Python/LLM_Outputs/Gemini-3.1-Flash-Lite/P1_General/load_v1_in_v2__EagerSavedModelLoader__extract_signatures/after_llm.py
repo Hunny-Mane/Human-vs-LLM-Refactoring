@@ -1,0 +1,205 @@
+# Copyright 2019 The TensorFlow Authors. All Rights Reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# ==============================================================================
+"""Import a TF v1-style SavedModel when executing eagerly."""
+
+import functools
+
+from tensorflow.python.eager import context
+from tensorflow.python.eager import lift_to_graph
+from tensorflow.python.eager import wrap_function
+from tensorflow.python.framework import composite_tensor
+from tensorflow.python.framework import constant_op
+from tensorflow.python.framework import func_graph
+from tensorflow.python.framework import ops
+from tensorflow.python.framework import sparse_tensor
+from tensorflow.python.platform import tf_logging as logging
+from tensorflow.python.saved_model import function_deserialization
+from tensorflow.python.saved_model import loader_impl
+from tensorflow.python.saved_model import signature_serialization
+from tensorflow.python.saved_model.pywrap_saved_model import metrics
+from tensorflow.python.trackable import asset
+from tensorflow.python.trackable import autotrackable
+from tensorflow.python.trackable import resource
+from tensorflow.python.training import monitored_session
+from tensorflow.python.training import saver as tf_saver
+from tensorflow.python.util import nest
+
+# API label for SavedModel metrics.
+_LOAD_V1_V2_LABEL = "load_v1_in_v2"
+
+
+class _Initializer(resource.CapturableResource):
+  """Represents an initialization operation restored from a SavedModel."""
+
+  def __init__(self, init_fn, asset_paths):
+    super(_Initializer, self).__init__()
+    self._asset_paths = asset_paths
+    self._init_fn = init_fn
+
+  def _create_resource(self):
+    return constant_op.constant(1.0)
+
+  def _initialize(self):
+    return self._init_fn(*[path.asset_path for path in self._asset_paths])
+
+
+class _EagerSavedModelLoader(loader_impl.SavedModelLoader):
+  """Loads a SavedModel without using Sessions."""
+
+  def get_meta_graph_def_from_tags(self, tags):
+    if tags is None:
+      meta_graphs = self._saved_model.meta_graphs
+      if len(meta_graphs) != 1:
+        tag_sets = [mg.meta_info_def.tags for mg in meta_graphs]
+        raise ValueError(
+            "Importing a SavedModel with `tf.saved_model.load` requires a "
+            "`tags=` argument if there is more than one MetaGraph. Got "
+            f"`tags=None`, but there are {len(meta_graphs)} "
+            f"MetaGraphs in the SavedModel with tag sets: {tag_sets}. Pass a "
+            "`tags=` argument to load this SavedModel."
+        )
+      return meta_graphs[0]
+    return super(_EagerSavedModelLoader, self).get_meta_graph_def_from_tags(tags)
+
+  def load_graph(self, returns, meta_graph_def):
+    saver, _ = tf_saver._import_meta_graph_with_return_elements(meta_graph_def)
+    returns[0] = saver
+
+  def _extract_saver_restore(self, wrapped, saver):
+    if saver is None:
+      return None
+    saver_def = saver.saver_def
+    filename_tensor = wrapped.graph.as_graph_element(saver_def.filename_tensor_name)
+    return wrapped.prune(
+        feeds=[filename_tensor],
+        fetches=[
+            filename_tensor,
+            wrapped.graph.as_graph_element(saver_def.restore_op_name),
+        ],
+    )
+
+  def restore_variables(self, wrapped, restore_from_saver):
+    if restore_from_saver is not None:
+      initializer, _ = restore_from_saver(constant_op.constant(self._variables_path))
+      if not ops.executing_eagerly_outside_functions():
+        ops.add_to_collection("saved_model_initializers", initializer)
+        one_unlifted = False
+        for variable in wrapped.graph.get_collection_ref(ops.GraphKeys.GLOBAL_VARIABLES):
+          if variable.graph is wrapped.graph:
+            one_unlifted = True
+          variable._initializer_op = initializer
+        if one_unlifted:
+          logging.warning(
+              "Some variables could not be lifted out of a loaded function. "
+              "Please run `sess.run(tf.get_collection(\"saved_model_initializers\"))` "
+              "to restore these variables."
+          )
+
+  def _extract_signatures(self, wrapped, meta_graph_def):
+    signature_functions = {}
+    for signature_key, signature_def in meta_graph_def.signature_def.items():
+      input_items = sorted(signature_def.inputs.items(), key=lambda item: item[0])
+      _, input_specs = zip(*input_items) if input_items else ([], [])
+      
+      feeds = [
+          wrap_function._get_element_from_tensor_info(spec, wrapped.graph)
+          for spec in input_specs
+      ]
+      input_names, input_tensors = [], []
+      for (original_name, _), feed in zip(input_items, feeds):
+        if isinstance(feed, sparse_tensor.SparseTensor):
+          input_names.extend([f"{original_name}_indices", f"{original_name}_values", f"{original_name}_dense_shape"])
+          input_tensors.extend([feed.indices, feed.values, feed.dense_shape])
+        elif isinstance(feed, composite_tensor.CompositeTensor):
+          components = nest.flatten(feed, expand_composites=True)
+          input_names.extend([f"{original_name}_component_{n}" for n in range(len(components))])
+          input_tensors.extend(components)
+        else:
+          input_names.append(original_name)
+          input_tensors.append(feed)
+      
+      try:
+        signature_fn = wrapped.prune(feeds=feeds, fetches={name: out for name, out in signature_def.outputs.items()})
+      except lift_to_graph.UnliftableError as ex:
+        msg = f"A SavedModel signature needs an input for each placeholder the signature's outputs use. An output for signature '{signature_key}' depends on a placeholder which is not an input.\n\n{ex.args[0] if ex.args else ''}"
+        ex.args = (msg,) + ex.args[1:]
+        raise
+
+      signature_fn._arg_keywords = input_names
+      signature_fn._func_graph.structured_input_signature = ((), func_graph.convert_structure_to_signature(dict(zip(input_names, input_tensors))))
+      signature_fn._num_positional_args = 1 if len(input_names) == 1 else 0
+      signature_functions[signature_key] = signature_fn
+    return signature_functions
+
+  def load(self, tags, skip_restoring_checkpoint=False):
+    meta_graph_def = self.get_meta_graph_def_from_tags(tags)
+    load_shared_name_suffix = f"_load_{ops.uid()}"
+    functions = function_deserialization.load_function_def_library(
+        meta_graph_def.graph_def.library, load_shared_name_suffix=load_shared_name_suffix
+    )
+    meta_graph_def.graph_def.library.Clear()
+    for f in functions.values():
+      meta_graph_def.graph_def.library.function.add().CopyFrom(f.function_def)
+    for node_def in meta_graph_def.graph_def.node:
+      function_deserialization.fix_node_def(node_def, functions, load_shared_name_suffix)
+
+    load_graph_returns = [None]
+    wrapped = wrap_function.wrap_function(
+        functools.partial(self.load_graph, load_graph_returns, meta_graph_def), signature=[]
+    )
+    saver = load_graph_returns[0]
+    restore_from_saver = self._extract_saver_restore(wrapped, saver)
+
+    if not skip_restoring_checkpoint:
+      self.restore_variables(wrapped, restore_from_saver)
+
+    with wrapped.graph.as_default():
+      init_op = loader_impl.get_init_op(meta_graph_def) or monitored_session.Scaffold.default_local_init_op()
+      init_anchor = constant_op.constant(0.0, name="dummy_fetch")
+
+    root = autotrackable.AutoTrackable()
+    if restore_from_saver is not None:
+      root.restore = lambda path: restore_from_saver(constant_op.constant(path))
+    
+    asset_feed_tensors, asset_paths = [], []
+    for name, val in loader_impl.get_asset_tensors(self._export_dir, meta_graph_def).items():
+      asset_feed_tensors.append(wrapped.graph.as_graph_element(name))
+      asset_paths.append(asset.Asset(val))
+    
+    init_fn = wrapped.prune(feeds=asset_feed_tensors, fetches=[init_anchor, wrapped.graph.as_graph_element(init_op)])
+    initializer = _Initializer(init_fn, asset_paths)
+    local_init_op, _ = initializer._initialize()
+    
+    with ops.init_scope():
+      if not context.executing_eagerly():
+        ops.add_to_collection(ops.GraphKeys.TABLE_INITIALIZERS, local_init_op)
+        for var in wrapped.graph.get_collection_ref(ops.GraphKeys.LOCAL_VARIABLES):
+          var._initializer_op = local_init_op
+          
+    root.initializer, root.asset_paths = initializer, asset_paths
+    root.signatures = signature_serialization.create_signature_map(self._extract_signatures(wrapped, meta_graph_def))
+    root.variables = list(wrapped.graph.variables)
+    root.tensorflow_version = meta_graph_def.meta_info_def.tensorflow_version
+    root.tensorflow_git_version = meta_graph_def.meta_info_def.tensorflow_git_version
+    root.graph, root.prune = wrapped.graph, wrapped.prune
+    return root
+
+
+def load(export_dir, tags, skip_restoring_checkpoint=False):
+  metrics.IncrementReadApi(_LOAD_V1_V2_LABEL)
+  loader = _EagerSavedModelLoader(export_dir)
+  result = loader.load(tags=tags, skip_restoring_checkpoint=skip_restoring_checkpoint)
+  metrics.IncrementRead(write_version="1")
+  return result

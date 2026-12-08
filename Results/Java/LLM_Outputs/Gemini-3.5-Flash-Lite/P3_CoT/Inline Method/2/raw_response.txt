@@ -1,0 +1,2 @@
+### Code Smells & Issues
+1. **Dead/Unused Code (Inline Method opportunity)**: The private helper method `getRequiredCharsetNames()` is a tiny one-liner method (`return Charsets.requiredCharsets().keySet();`) that is only called in a few test setup locations

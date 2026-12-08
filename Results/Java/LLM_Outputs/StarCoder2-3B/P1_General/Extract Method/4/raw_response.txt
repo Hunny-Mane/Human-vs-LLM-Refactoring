@@ -1,0 +1,228 @@
+
+e.
+
+```
+---
+layout: default
+title: Elasticsearch
+description: Elasticsearch is a distributed, RESTful search and analytics engine.
+---
+
+# Elasticsearch
+
+Elasticsearch is a distributed, RESTful search and analytics engine.
+
+## Quick Start
+
+```
+curl -XGET 'http://localhost:9200/'
+```
+
+## Documentation
+
+```
+curl -XGET 'http://localhost:9200/docs/'
+```
+
+## Examples
+
+```
+curl -XGET 'http://localhost:9200/_cat/indices?v'
+```
+
+## Configuration
+
+```
+curl -XGET 'http://localhost:9200/_cluster/settings?pretty'
+```
+
+## Cluster State
+
+```
+curl -XGET 'http://localhost:9200/_cluster/state?pretty'
+```
+
+## Cluster Health
+
+```
+curl -XGET 'http://localhost:9200/_cluster/health?pretty'
+```
+
+## Cluster Nodes
+
+```
+curl -XGET 'http://localhost:9200/_cat/nodes?v'
+```
+
+## Cluster Aliases
+
+```
+curl -XGET 'http://localhost:9200/_aliases?pretty'
+```
+
+## Cluster Allocations
+
+```
+curl -XGET 'http://localhost:9200/_cat/allocation?pretty'
+```
+
+## Cluster Stats
+
+```
+curl -XGET 'http://localhost:9200/_cluster/stats?pretty'
+```
+
+## Cluster Tasks
+
+```
+curl -XGET 'http://localhost:9200/_cluster/tasks?pretty'
+```
+
+## Cluster Raft Logs
+
+```
+curl -XGET 'http://localhost:9200/_cluster/state/master_node?pretty'
+```
+
+## Cluster Nodes Stats
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats?pretty'
+```
+
+## Cluster Nodes Stats By Node
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats/node:9200/jvm/indices/field:store.size/value:1000000000/metric:total/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000/value:1000000000?pretty'
+```
+
+## Cluster Nodes Stats By Node And Metric And Index And Field And FieldValue And FieldValueMetric And FieldValueMetricValue And FieldValueMetricValueValue And FieldValueMetricValueValueValue And FieldValueMetricValueValueValueValue And FieldValueMetricValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValue And FieldValueMetricValueValueValueValueValueValueValueValueValueValue
+
+```
+curl -XGET 'http://localhost:9200/_nodes/stats

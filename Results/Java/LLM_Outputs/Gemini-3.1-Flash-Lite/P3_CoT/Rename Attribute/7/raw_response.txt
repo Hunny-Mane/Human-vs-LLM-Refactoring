@@ -1,0 +1,105 @@
+### Code Smells and Issues
+
+1.  **Non-Descriptive Naming**: The variable `idSelectString` is slightly misleading. While it is used to store a SQL string, it is specifically a "select by unique key" query. Renaming it to `selectByUniqueKeySQL` improves clarity regarding its purpose.
+2.  **Inconsistent Naming Convention**: The class uses `uniqueKeyPropertyNames` and `uniqueKeyTypes`. While these are descriptive, the variable `idSelectString` does not follow the same pattern of describing the *content* or *context* of the string, making the code harder to scan for developers unfamiliar with the class.
+3.  **Lack of Context**: The name `idSelectString` suggests it might be a generic ID selection string, whereas the class logic confirms it is specifically constructed based on the unique key properties.
+
+---
+
+### Refactored Code
+
+```java
+package org.hibernate.id.insert;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.hibernate.dialect.Dialect;
+import org.hibernate.engine.spi.SessionFactoryImplementor;
+import org.hibernate.engine.spi.SharedSessionContractImplementor;
+import org.hibernate.generator.EventType;
+import org.hibernate.generator.values.GeneratedValueBasicResultBuilder;
+import org.hibernate.id.PostInsertIdentityPersister;
+import org.hibernate.jdbc.Expectation;
+import org.hibernate.metamodel.mapping.EntityRowIdMapping;
+import org.hibernate.persister.entity.EntityPersister;
+import org.hibernate.sql.model.ast.builder.TableInsertBuilderStandard;
+import org.hibernate.sql.model.ast.builder.TableMutationBuilder;
+import org.hibernate.type.Type;
+
+import static org.hibernate.generator.values.internal.GeneratedValuesHelper.getActualGeneratedModelPart;
+
+/**
+ * Uses a unique key of the inserted entity to locate the newly inserted row.
+ *
+ * @author Gavin King
+ */
+public class UniqueKeySelectingDelegate extends AbstractSelectingDelegate {
+    private final String[] uniqueKeyPropertyNames;
+    private final Type[] uniqueKeyTypes;
+
+    private final String selectByUniqueKeySQL;
+
+    /**
+     * @deprecated Use {@link #UniqueKeySelectingDelegate(EntityPersister, String[], EventType)} instead.
+     */
+    @Deprecated( forRemoval = true, since = "6.5" )
+    public UniqueKeySelectingDelegate(PostInsertIdentityPersister persister, Dialect dialect, String[] uniqueKeyPropertyNames) {
+        this( persister, uniqueKeyPropertyNames, EventType.INSERT );
+    }
+
+    public UniqueKeySelectingDelegate(
+            EntityPersister persister,
+            String[] uniqueKeyPropertyNames,
+            EventType timing) {
+        super( persister, timing, true, true );
+
+        this.uniqueKeyPropertyNames = uniqueKeyPropertyNames;
+
+        uniqueKeyTypes = new Type[ uniqueKeyPropertyNames.length ];
+        for ( int i = 0; i < uniqueKeyPropertyNames.length; i++ ) {
+            uniqueKeyTypes[i] = persister.getPropertyType( uniqueKeyPropertyNames[i] );
+        }
+
+        final EntityRowIdMapping rowIdMapping = persister.getRowIdMapping();
+        if ( !persister.isIdentifierAssignedByInsert()
+                || persister.getInsertGeneratedProperties().size() > 1
+                || rowIdMapping != null ) {
+            final List<GeneratedValueBasicResultBuilder> resultBuilders = jdbcValuesMappingProducer.getResultBuilders();
+            final List<String> columnNames = new ArrayList<>( resultBuilders.size() );
+            for ( GeneratedValueBasicResultBuilder resultBuilder : resultBuilders ) {
+                columnNames.add( getActualGeneratedModelPart( resultBuilder.getModelPart() ).getSelectionExpression() );
+            }
+            selectByUniqueKeySQL = persister.getSelectByUniqueKeyString(
+                    uniqueKeyPropertyNames,
+                    columnNames.toArray( new String[0] )
+            );
+        }
+        else {
+            selectByUniqueKeySQL = persister.getSelectByUniqueKeyString( uniqueKeyPropertyNames );
+        }
+    }
+
+    protected String getSelectSQL() {
+        return selectByUniqueKeySQL;
+    }
+
+    @Override
+    public TableMutationBuilder<?> createTableMutationBuilder(
+            Expectation expectation,
+            SessionFactoryImplementor factory) {
+        return new TableInsertBuilderStandard( persister, persister.getIdentifierTableMapping(), factory );
+    }
+
+    protected void bindParameters(Object entity, PreparedStatement ps, SharedSessionContractImplementor session)
+            throws SQLException {
+        int index = 1;
+        for ( int i = 0; i < uniqueKeyPropertyNames.length; i++ ) {
+            uniqueKeyTypes[i].nullSafeSet( ps, persister.getPropertyValue( entity, uniqueKeyPropertyNames[i] ), index, session );
+            index += uniqueKeyTypes[i].getColumnSpan( session.getFactory() );
+        }
+    }
+}
+```

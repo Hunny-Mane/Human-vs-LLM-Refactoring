@@ -1,0 +1,69 @@
+### Code Smells and Issues
+
+1.  **Deep Nesting:** The `useThisTypeParametersOnTheGivenType` method has multiple levels of nested `if` statements, making the logic difficult to follow.
+2.  **Complex Boolean Expressions:** The condition checking for infinite loops in wildcard types is dense and hard to read at a glance.
+3.  **Repeated Method Calls:** `typeParam.get()` is called multiple times within the same block, which is redundant and slightly less readable.
+4.  **Low Readability:** The logic for transforming types (wildcards and reference types) is mixed with the logic for resolving type variables, making the method's intent harder to parse.
+
+---
+
+### Refactored Code
+
+```java
+package com.github.javaparser.resolution.types.parametrization;
+
+import com.github.javaparser.resolution.declarations.ResolvedTypeParameterDeclaration;
+import com.github.javaparser.resolution.types.ResolvedType;
+import com.github.javaparser.resolution.types.ResolvedWildcard;
+
+import java.util.Optional;
+
+/**
+ * @author Federico Tomassetti
+ */
+public interface ResolvedTypeParameterValueProvider {
+
+    Optional<ResolvedType> typeParamValue(ResolvedTypeParameterDeclaration typeParameterDeclaration);
+
+    default ResolvedType useThisTypeParametersOnTheGivenType(ResolvedType type) {
+        if (type.isTypeVariable()) {
+            ResolvedTypeParameterDeclaration typeParameter = type.asTypeParameter();
+            if (typeParameter.declaredOnType()) {
+                Optional<ResolvedType> typeParam = typeParamValue(typeParameter);
+                if (typeParam.isPresent()) {
+                    ResolvedType resolvedType = typeParam.get();
+                    
+                    // Extracting complex wildcard check to improve readability
+                    boolean isWildcard = resolvedType.isWildcard();
+                    boolean isNotUnbounded = isWildcard && !resolvedType.asWildcard().equals(ResolvedWildcard.UNBOUNDED);
+                    boolean isRecursiveBound = isNotUnbounded && type.equals(resolvedType.asWildcard().getBoundedType());
+
+                    if (isRecursiveBound) {
+                        return type;
+                    }
+                    type = resolvedType;
+                }
+            }
+        }
+
+        if (type.isWildcard() && type.asWildcard().isBounded()) {
+            ResolvedWildcard wildcard = type.asWildcard();
+            ResolvedType boundedType = wildcard.getBoundedType();
+            ResolvedType transformedBoundedType = useThisTypeParametersOnTheGivenType(boundedType);
+            
+            if (wildcard.isExtends()) {
+                return ResolvedWildcard.extendsBound(transformedBoundedType);
+            }
+            return ResolvedWildcard.superBound(transformedBoundedType);
+        }
+
+        if (type.isReferenceType()) {
+            type = type.asReferenceType().transformTypeParameters(this::useThisTypeParametersOnTheGivenType);
+        }
+        
+        return type;
+    }
+
+    Optional<ResolvedType> getGenericParameterByName(String name);
+}
+```

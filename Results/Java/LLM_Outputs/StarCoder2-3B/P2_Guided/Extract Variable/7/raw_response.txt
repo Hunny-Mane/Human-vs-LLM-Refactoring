@@ -1,0 +1,11 @@
+
+```
+t.
+
+```java
+<|start_of_text|>
+public class MyListener implements SessionEventListener {
+    public void onSaveOrUpdate(SaveOrUpdateEvent event) {
+        // do something
+    }
+}

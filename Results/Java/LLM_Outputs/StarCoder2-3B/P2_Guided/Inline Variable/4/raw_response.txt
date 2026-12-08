@@ -1,0 +1,460 @@
+
+```
+t.java
+
+```
+---
+title:  "Java API"
+---
+
+<!--
+Licensed to Elasticsearch B.V. under one or more contributor
+license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright
+ownership. Elasticsearch B.V. licenses this file to you under
+the Apache License, Version 2.0 (the "License"); you may
+not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+# Java API
+
+The Elasticsearch Java API is available in the `org.elasticsearch.client` package.
+
+## Client
+
+The `Client` is the main entry point for the Elasticsearch Java API. It is used to create and configure the `TransportClient` and `RestClient` instances.
+
+```java
+Client client = Client.builder()
+   .settings(Settings.builder()
+       .put("cluster.name", "my-cluster")
+       .put("client.transport.sniff", true)
+    )
+   .build();
+```
+
+## TransportClient
+
+The `TransportClient` is used to send requests to Elasticsearch. It is created by calling `Client.transport()` and is used to send requests to Elasticsearch.
+
+```java
+TransportClient client = Client.builder()
+   .settings(Settings.builder()
+       .put("cluster.name", "my-cluster")
+       .put("client.transport.sniff", true)
+    )
+   .build()
+   .transport();
+```
+
+## RestClient
+
+The `RestClient` is used to send requests to Elasticsearch. It is created by calling `Client.rest()` and is used to send requests to Elasticsearch.
+
+```java
+RestClient client = Client.builder()
+   .settings(Settings.builder()
+       .put("cluster.name", "my-cluster")
+       .put("client.transport.sniff", true)
+    )
+   .build()
+   .rest();
+```
+
+## TransportClientBuilder
+
+The `TransportClientBuilder` is used to configure the `TransportClient`. It is created by calling `Client.builder()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder builder = Client.builder()
+   .settings(Settings.builder()
+       .put("cluster.name", "my-cluster")
+       .put("client.transport.sniff", true)
+    );
+```
+
+## RestClientBuilder
+
+The `RestClientBuilder` is used to configure the `RestClient`. It is created by calling `Client.builder()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder builder = Client.builder()
+   .settings(Settings.builder()
+       .put("cluster.name", "my-cluster")
+       .put("client.transport.sniff", true)
+    );
+```
+
+## TransportClientBuilder.ClusterSettings
+
+The `TransportClientBuilder.ClusterSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.settings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.ClusterSettings settings = TransportClientBuilder.settings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.ClusterSettings
+
+The `RestClientBuilder.ClusterSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.settings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.ClusterSettings settings = RestClientBuilder.settings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.NodeSettings
+
+The `TransportClientBuilder.NodeSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.nodeSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.NodeSettings settings = TransportClientBuilder.nodeSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.NodeSettings
+
+The `RestClientBuilder.NodeSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.nodeSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.NodeSettings settings = RestClientBuilder.nodeSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.ConnectionSettings
+
+The `TransportClientBuilder.ConnectionSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.connectionSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.ConnectionSettings settings = TransportClientBuilder.connectionSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.ConnectionSettings
+
+The `RestClientBuilder.ConnectionSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.connectionSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.ConnectionSettings settings = RestClientBuilder.connectionSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.HttpSettings
+
+The `TransportClientBuilder.HttpSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.httpSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.HttpSettings settings = TransportClientBuilder.httpSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.HttpSettings
+
+The `RestClientBuilder.HttpSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.httpSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.HttpSettings settings = RestClientBuilder.httpSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.RequestSettings
+
+The `TransportClientBuilder.RequestSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.requestSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.RequestSettings settings = TransportClientBuilder.requestSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.RequestSettings
+
+The `RestClientBuilder.RequestSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.requestSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.RequestSettings settings = RestClientBuilder.requestSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SecuritySettings
+
+The `TransportClientBuilder.SecuritySettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.securitySettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SecuritySettings settings = TransportClientBuilder.securitySettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SecuritySettings
+
+The `RestClientBuilder.SecuritySettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.securitySettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SecuritySettings settings = RestClientBuilder.securitySettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.Settings
+
+The `TransportClientBuilder.Settings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.settings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.Settings settings = TransportClientBuilder.settings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.Settings
+
+The `RestClientBuilder.Settings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.settings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.Settings settings = RestClientBuilder.settings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.TransportSettings
+
+The `TransportClientBuilder.TransportSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.transportSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.TransportSettings settings = TransportClientBuilder.transportSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.TransportSettings
+
+The `RestClientBuilder.TransportSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.transportSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.TransportSettings settings = RestClientBuilder.transportSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingSettings
+
+The `TransportClientBuilder.SniffingSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingSettings settings = TransportClientBuilder.sniffingSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingSettings
+
+The `RestClientBuilder.SniffingSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingSettings settings = RestClientBuilder.sniffingSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingTransportSettings
+
+The `TransportClientBuilder.SniffingTransportSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingTransportSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingTransportSettings settings = TransportClientBuilder.sniffingTransportSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingTransportSettings
+
+The `RestClientBuilder.SniffingTransportSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingTransportSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingTransportSettings settings = RestClientBuilder.sniffingTransportSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingConnectionSettings
+
+The `TransportClientBuilder.SniffingConnectionSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingConnectionSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingConnectionSettings settings = TransportClientBuilder.sniffingConnectionSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingConnectionSettings
+
+The `RestClientBuilder.SniffingConnectionSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingConnectionSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingConnectionSettings settings = RestClientBuilder.sniffingConnectionSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingHttpSettings
+
+The `TransportClientBuilder.SniffingHttpSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingHttpSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingHttpSettings settings = TransportClientBuilder.sniffingHttpSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingHttpSettings
+
+The `RestClientBuilder.SniffingHttpSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingHttpSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingHttpSettings settings = RestClientBuilder.sniffingHttpSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingRequestSettings
+
+The `TransportClientBuilder.SniffingRequestSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingRequestSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingRequestSettings settings = TransportClientBuilder.sniffingRequestSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingRequestSettings
+
+The `RestClientBuilder.SniffingRequestSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingRequestSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingRequestSettings settings = RestClientBuilder.sniffingRequestSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingSecuritySettings
+
+The `TransportClientBuilder.SniffingSecuritySettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingSecuritySettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingSecuritySettings settings = TransportClientBuilder.sniffingSecuritySettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingSecuritySettings
+
+The `RestClientBuilder.SniffingSecuritySettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingSecuritySettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingSecuritySettings settings = RestClientBuilder.sniffingSecuritySettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingSettings
+
+The `TransportClientBuilder.SniffingSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingSettings settings = TransportClientBuilder.sniffingSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingSettings
+
+The `RestClientBuilder.SniffingSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingSettings settings = RestClientBuilder.sniffingSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingTransportSettings
+
+The `TransportClientBuilder.SniffingTransportSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingTransportSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingTransportSettings settings = TransportClientBuilder.sniffingTransportSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingTransportSettings
+
+The `RestClientBuilder.SniffingTransportSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingTransportSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingTransportSettings settings = RestClientBuilder.sniffingTransportSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingConnectionSettings
+
+The `TransportClientBuilder.SniffingConnectionSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingConnectionSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingConnectionSettings settings = TransportClientBuilder.sniffingConnectionSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingConnectionSettings
+
+The `RestClientBuilder.SniffingConnectionSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingConnectionSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingConnectionSettings settings = RestClientBuilder.sniffingConnectionSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingHttpSettings
+
+The `TransportClientBuilder.SniffingHttpSettings` is used to configure the `TransportClient`. It is created by calling `TransportClientBuilder.sniffingHttpSettings()` and is used to configure the `TransportClient`.
+
+```java
+TransportClientBuilder.SniffingHttpSettings settings = TransportClientBuilder.sniffingHttpSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## RestClientBuilder.SniffingHttpSettings
+
+The `RestClientBuilder.SniffingHttpSettings` is used to configure the `RestClient`. It is created by calling `RestClientBuilder.sniffingHttpSettings()` and is used to configure the `RestClient`.
+
+```java
+RestClientBuilder.SniffingHttpSettings settings = RestClientBuilder.sniffingHttpSettings()
+   .put("cluster.name", "my-cluster")
+   .put("client.transport.sniff", true);
+```
+
+## TransportClientBuilder.SniffingRequestSettings
+
+The `TransportClientBuilder.SniffingRequestSettings` is used to configure the `TransportClient

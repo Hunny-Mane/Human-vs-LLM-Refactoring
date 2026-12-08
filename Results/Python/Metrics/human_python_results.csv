@@ -1,0 +1,16 @@
+model,clean_name,task,time_sec,nloc_before,nloc_after,ccn_before,ccn_after,funcs_before,funcs_after,ast_ok,refactor_ok
+Human,01_BaseConverter_convert,baseconv_BaseConverter_convert,600.0,60,79,12,12,5,5,True,True
+Human,02_output_hash,diffsettings_Command_output_hash,480.0,77,78,18,15,5,5,True,True
+Human,03_Command_python,shell_Command_python,540.0,100,105,20,18,5,5,True,True
+Human,04_add_arguments,ogrinspect_Command_add_arguments,480.0,131,140,14,8,4,4,True,True
+Human,05_run_sql,special_RunSQL__run_sql,600.0,146,160,55,50,22,22,True,True
+Human,06_all_sms,gateway_Gateway_get_and_delete_all_sms,720.0,149,172,37,33,15,15,True,True
+Human,07_convert_extent,operations_OracleOperations_convert_extent,540.0,165,190,29,30,14,14,True,True
+Human,08_epilogue_impl,cuda_cpp_scheduling_CUDACPPScheduling__can_fuse_epilogue_impl,660.0,163,181,34,26,9,9,True,True
+Human,09_with_perm,backends_ModelBackend_with_perm,900.0,145,197,57,47,23,23,True,True
+Human,10_add_arguments,dumpdata_Command_add_arguments,360.0,247,251,51,47,3,3,True,True
+Human,11_FileSystemFinder_check,finders_FileSystemFinder_check,360.0,217,278,73,68,19,19,True,True
+Human,12_from_module,config_AppConfig__path_from_module,540.0,163,184,53,39,10,10,True,True
+Human,13_get_paths,i18n_JavaScriptCatalog_get_paths,900.0,268,292,50,35,12,12,True,True
+Human,14_2d_axis0,dim2_Dim2CompatTests_test_reductions_2d_axis0,1200.0,238,241,47,43,18,18,True,True
+Human,15_NWSWeather_forecast,weather_NWSWeather__forecast,840.0,268,250,53,35,22,16,True,True

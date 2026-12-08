@@ -1,0 +1,91 @@
+### Code Smells and Issues
+
+1.  **Code Duplication (DRY Principle):** The `logger.debug` call and the logic to format the cluster alias string are identical in both branches of the `if-else` logic.
+2.  **Violating Single Responsibility:** The `updateClusterCredentials` method is doing too much: it fetches settings, calculates differences, updates the state, logs the result, and constructs the return object.
+3.  **Readability:** The logic for calculating the `added` and `removed` sets is mixed directly with the state update and logging, making the method unnecessarily long and harder to follow.
+
+---
+
+### Refactored Code
+
+```java
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+package org.elasticsearch.transport;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.elasticsearch.common.Strings;
+import org.elasticsearch.common.settings.SecureString;
+import org.elasticsearch.common.settings.Settings;
+import org.elasticsearch.common.util.set.Sets;
+import org.elasticsearch.core.Nullable;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.Set;
+
+import static org.elasticsearch.transport.RemoteClusterService.REMOTE_CLUSTER_CREDENTIALS;
+
+public class RemoteClusterCredentialsManager {
+    private static final Logger logger = LogManager.getLogger(RemoteClusterCredentialsManager.class);
+
+    private volatile Map<String, SecureString> clusterCredentials = Collections.emptyMap();
+
+    @SuppressWarnings("this-escape")
+    public RemoteClusterCredentialsManager(Settings settings) {
+        updateClusterCredentials(settings);
+    }
+
+    public final synchronized UpdateRemoteClusterCredentialsResult updateClusterCredentials(Settings settings) {
+        final Map<String, SecureString> newClusterCredentials = REMOTE_CLUSTER_CREDENTIALS.getAsMap(settings);
+        
+        final UpdateRemoteClusterCredentialsResult result;
+        if (clusterCredentials.isEmpty()) {
+            result = new UpdateRemoteClusterCredentialsResult(Set.copyOf(newClusterCredentials.keySet()), Collections.emptySet());
+        } else {
+            result = calculateDifference(newClusterCredentials);
+        }
+
+        this.clusterCredentials = newClusterCredentials;
+        logUpdate();
+        
+        return result;
+    }
+
+    private UpdateRemoteClusterCredentialsResult calculateDifference(Map<String, SecureString> newClusterCredentials) {
+        final Set<String> addedClusterAliases = Sets.difference(newClusterCredentials.keySet(), clusterCredentials.keySet());
+        final Set<String> removedClusterAliases = Sets.difference(clusterCredentials.keySet(), newClusterCredentials.keySet());
+        assert Sets.haveEmptyIntersection(removedClusterAliases, addedClusterAliases);
+        return new UpdateRemoteClusterCredentialsResult(addedClusterAliases, removedClusterAliases);
+    }
+
+    private void logUpdate() {
+        logger.debug(
+                () -> Strings.format(
+                        "Updated remote cluster credentials for clusters: [%s]",
+                        Strings.collectionToCommaDelimitedString(clusterCredentials.keySet())
+                )
+        );
+    }
+
+    public record UpdateRemoteClusterCredentialsResult(Set<String> addedClusterAliases, Set<String> removedClusterAliases) {}
+
+    @Nullable
+    public SecureString resolveCredentials(String clusterAlias) {
+        return clusterCredentials.get(clusterAlias);
+    }
+
+    public boolean hasCredentials(String clusterAlias) {
+        return clusterCredentials.containsKey(clusterAlias);
+    }
+
+    public static final RemoteClusterCredentialsManager EMPTY = new RemoteClusterCredentialsManager(Settings.EMPTY);
+}
+```

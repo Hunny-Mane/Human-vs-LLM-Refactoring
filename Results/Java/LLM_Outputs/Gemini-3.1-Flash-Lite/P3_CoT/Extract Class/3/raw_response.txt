@@ -1,0 +1,256 @@
+### Code Smells and Issues
+
+1.  **Violation of Single Responsibility Principle (SRP):** The `BackgroundInitializerTest` class is acting as both a test suite and a container for the complex test-specific implementation (`AbstractBackgroundInitializerTestImpl`).
+2.  **High Coupling:** The test class is tightly coupled to the internal state management of the test implementation (e.g., `ex`, `shouldSleep`, `latch`).
+3.  **Low Cohesion:** The test class contains logic for managing the lifecycle of the test implementation, which obscures the actual test assertions.
+4.  **Readability/Maintainability:** As the number of test cases grows, having the inner class definition inside the test file makes the file bloated and harder to navigate.
+
+---
+
+### Refactored Code
+
+I have extracted the `AbstractBackgroundInitializerTestImpl` into its own class to separate the test infrastructure from the test logic.
+
+#### 1. The Extracted Class
+```java
+package org.apache.commons.lang3.concurrent;
+
+import org.apache.commons.lang3.ThreadUtils;
+import java.time.Duration;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * A concrete implementation of BackgroundInitializer for testing purposes.
+ */
+public class BackgroundInitializerTestImpl extends BackgroundInitializer<Integer> {
+    Exception ex;
+    boolean shouldSleep;
+    final CountDownLatch latch = new CountDownLatch(1);
+    boolean waitForLatch = false;
+    final AtomicInteger initializeCalls = new AtomicInteger();
+
+    public BackgroundInitializerTestImpl() {}
+
+    public BackgroundInitializerTestImpl(final ExecutorService exec) {
+        super(exec);
+    }
+
+    public void enableLatch() {
+        waitForLatch = true;
+    }
+
+    public void releaseLatch() {
+        latch.countDown();
+    }
+
+    @Override
+    protected Integer initialize() throws Exception {
+        if (ex != null) {
+            throw ex;
+        }
+        if (shouldSleep) {
+            ThreadUtils.sleep(Duration.ofMinutes(1));
+        }
+        if (waitForLatch) {
+            latch.await();
+        }
+        return initializeCalls.incrementAndGet();
+    }
+
+    public int getInitializeCalls() {
+        return initializeCalls.get();
+    }
+}
+```
+
+#### 2. The Refactored Test Class
+```java
+package org.apache.commons.lang3.concurrent;
+
+import static org.junit.jupiter.api.Assertions.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicReference;
+import org.apache.commons.lang3.AbstractLangTest;
+import org.junit.jupiter.api.Test;
+
+public class BackgroundInitializerTest extends AbstractLangTest {
+
+    private void checkInitialize(final BackgroundInitializerTestImpl init) throws ConcurrentException {
+        final Integer result = init.get();
+        assertEquals(1, result.intValue(), "Wrong result");
+        assertEquals(1, init.getInitializeCalls(), "Wrong number of invocations");
+        assertNotNull(init.getFuture(), "No future");
+    }
+
+    @Test
+    public void testInitialize() throws ConcurrentException {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        init.start();
+        checkInitialize(init);
+    }
+
+    @Test
+    public void testGetActiveExecutorBeforeStart() {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        assertNull(init.getActiveExecutor(), "Got an executor");
+    }
+
+    @Test
+    public void testGetActiveExecutorExternal() throws InterruptedException, ConcurrentException {
+        final ExecutorService exec = Executors.newSingleThreadExecutor();
+        try {
+            final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl(exec);
+            init.start();
+            assertSame(exec, init.getActiveExecutor(), "Wrong executor");
+            checkInitialize(init);
+        } finally {
+            exec.shutdown();
+            exec.awaitTermination(1, TimeUnit.SECONDS);
+        }
+    }
+
+    @Test
+    public void testGetActiveExecutorTemp() throws ConcurrentException {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        init.start();
+        assertNotNull(init.getActiveExecutor(), "No active executor");
+        checkInitialize(init);
+    }
+
+    @Test
+    public void testInitializeTempExecutor() throws ConcurrentException {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        assertTrue(init.start(), "Wrong result of start()");
+        checkInitialize(init);
+        assertTrue(init.getActiveExecutor().isShutdown(), "Executor not shutdown");
+    }
+
+    @Test
+    public void testSetExternalExecutor() throws ConcurrentException {
+        final ExecutorService exec = Executors.newCachedThreadPool();
+        try {
+            final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+            init.setExternalExecutor(exec);
+            assertEquals(exec, init.getExternalExecutor(), "Wrong executor service");
+            assertTrue(init.start(), "Wrong result of start()");
+            assertSame(exec, init.getActiveExecutor(), "Wrong active executor");
+            checkInitialize(init);
+            assertFalse(exec.isShutdown(), "Executor was shutdown");
+        } finally {
+            exec.shutdown();
+        }
+    }
+
+    @Test
+    public void testSetExternalExecutorAfterStart() throws ConcurrentException, InterruptedException {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        init.start();
+        final ExecutorService exec = Executors.newSingleThreadExecutor();
+        try {
+            assertThrows(IllegalStateException.class, () -> init.setExternalExecutor(exec));
+            init.get();
+        } finally {
+            exec.shutdown();
+            exec.awaitTermination(1, TimeUnit.SECONDS);
+        }
+    }
+
+    @Test
+    public void testStartMultipleTimes() throws ConcurrentException {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        assertTrue(init.start(), "Wrong result for start()");
+        for (int i = 0; i < 10; i++) {
+            assertFalse(init.start(), "Could start again");
+        }
+        checkInitialize(init);
+    }
+
+    @Test
+    public void testGetBeforeStart() {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        assertThrows(IllegalStateException.class, init::get);
+    }
+
+    @Test
+    public void testGetRuntimeException() {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        final RuntimeException rex = new RuntimeException();
+        init.ex = rex;
+        init.start();
+        final Exception ex = assertThrows(Exception.class, init::get);
+        assertEquals(rex, ex, "Runtime exception not thrown");
+    }
+
+    @Test
+    public void testGetCheckedException() {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        final Exception ex = new Exception();
+        init.ex = ex;
+        init.start();
+        final ConcurrentException cex = assertThrows(ConcurrentException.class, init::get);
+        assertEquals(ex, cex.getCause(), "Exception not thrown");
+    }
+
+    @Test
+    public void testGetInterruptedException() throws InterruptedException {
+        final ExecutorService exec = Executors.newSingleThreadExecutor();
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl(exec);
+        final CountDownLatch latch1 = new CountDownLatch(1);
+        init.shouldSleep = true;
+        init.start();
+        final AtomicReference<InterruptedException> iex = new AtomicReference<>();
+        final Thread getThread = new Thread(() -> {
+            try {
+                init.get();
+            } catch (final ConcurrentException cex) {
+                if (cex.getCause() instanceof InterruptedException) {
+                    iex.set((InterruptedException) cex.getCause());
+                }
+            } finally {
+                latch1.countDown();
+            }
+        });
+        getThread.start();
+        getThread.interrupt();
+        latch1.await();
+        exec.shutdownNow();
+        exec.awaitTermination(1, TimeUnit.SECONDS);
+        assertNotNull(iex.get(), "No interrupted exception");
+    }
+
+    @Test
+    public void testIsStartedFalse() {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        assertFalse(init.isStarted(), "Already started");
+    }
+
+    @Test
+    public void testIsStartedTrue() {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        init.start();
+        assertTrue(init.isStarted(), "Not started");
+    }
+
+    @Test
+    public void testIsStartedAfterGet() throws ConcurrentException {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        init.start();
+        checkInitialize(init);
+        assertTrue(init.isStarted(), "Not started");
+    }
+
+    @Test
+    public void testIsInitialized() throws ConcurrentException {
+        final BackgroundInitializerTestImpl init = new BackgroundInitializerTestImpl();
+        init.enableLatch();
+        init.start();
+        assertTrue(init.isStarted(), "Not started");
+        assertFalse(init.isInitialized(), "Initialized before releasing latch");
+        init.releaseLatch();
+        init.get();
+        assertTrue(init.isInitialized(), "Not initialized after releasing latch");
+    }
+}
+```

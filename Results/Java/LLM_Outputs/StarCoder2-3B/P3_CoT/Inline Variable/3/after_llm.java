@@ -1,0 +1,172 @@
+```
+// Task: Step 1 - Identify code smells for Inline Variable. Step 2 - Refactor the Java code below while preserving behavior.
+package org.apache.commons.lang3.builder;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.apache.commons.lang3.AbstractLangTest;
+import org.junit.jupiter.api.Test;
+
+/**
+ * Unit tests {@link ToStringStyle}.
+ */
+public class ToStringStyleTest extends AbstractLangTest {
+
+    @Test
+    public void testDefaultStyle() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE, ToStringStyle.DEFAULT_STYLE);
+    }
+
+    @Test
+    public void testDefaultStyleName() {
+        assertEquals("ToStringStyle.DEFAULT_STYLE", ToStringStyle.DEFAULT_STYLE.getName());
+    }
+
+    @Test
+    public void testDefaultStyleShortPrefix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_SHORT_PREFIX, ToStringStyle.DEFAULT_STYLE.getShortPrefix());
+    }
+
+    @Test
+    public void testDefaultStylePrefix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_PREFIX, ToStringStyle.DEFAULT_STYLE.getPrefix());
+    }
+
+    @Test
+    public void testDefaultStyleSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_SUFFIX, ToStringStyle.DEFAULT_STYLE.getSuffix());
+    }
+
+    @Test
+    public void testDefaultStyleToString() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE.toString(), ToStringStyle.DEFAULT_STYLE.toString());
+    }
+
+    @Test
+    public void testDefaultStyleToStringShortPrefix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_SHORT_PREFIX.toString(), ToStringStyle.DEFAULT_STYLE_SHORT_PREFIX.toString());
+    }
+
+    @Test
+    public void testDefaultStyleToStringPrefix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_PREFIX.toString(), ToStringStyle.DEFAULT_STYLE_PREFIX.toString());
+    }
+
+    @Test
+    public void testDefaultStyleToStringSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_SUFFIX.toString(), ToStringStyle.DEFAULT_STYLE_SUFFIX.toString());
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormat() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatShortPrefix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_SHORT_PREFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_SHORT_PREFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatPrefix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_PREFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_PREFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_TO_STRING_FORMAT);
+    }
+
+    @Test
+    public void testDefaultStyleToStringFormatNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoPrefixNoSuffixNoSuffix() {
+        assertEquals(ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_SUFFIX_TO_STRING_FORMAT, ToStringStyle.DEFAULT_STYLE_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_PREFIX_NO_SUFFIX_NO_

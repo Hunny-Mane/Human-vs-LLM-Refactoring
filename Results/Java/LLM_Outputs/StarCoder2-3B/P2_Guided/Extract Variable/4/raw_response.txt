@@ -1,0 +1,492 @@
+
+
+// Extract Variable:
+
+private static final int KNN_DIM = 3;
+
+private void createIndex(String name, String vectorField) throws IOException {
+    assertAcked(
+            prepareCreate(name).setMapping(
+                    XContentFactory.jsonBuilder()
+                            .startObject()
+                            .startObject("properties")
+                            .startObject(vectorField)
+                            .field("type", "dense_vector")
+                            .field("dims", KNN_DIM)
+                            .field("index", true)
+                            .field("similarity", "cosine")
+                            .endObject()
+                            .endObject()
+                            .endObject()
+            )
+    );
+}
+
+private void testProfileDfs() throws Exception {
+    String textField = "text_field";
+    String numericField = "number";
+    String vectorField = "vector";
+    String indexName = "text-dfs-profile";
+    createIndex(indexName, vectorField);
+    ensureGreen();
+
+    int numDocs = randomIntBetween(10, 50);
+    IndexRequestBuilder[] docs = new IndexRequestBuilder[numDocs];
+    for (int i = 0; i < numDocs; i++) {
+        docs[i] = prepareIndex(indexName).setId(String.valueOf(i))
+                .setSource(
+                        textField,
+                        English.intToEnglish(i),
+                        numericField,
+                        i,
+                        vectorField,
+                        new float[] { randomFloat(), randomFloat(), randomFloat() }
+                );
+    }
+    indexRandom(true, docs);
+    refresh();
+    int iters = between(5, 10);
+    for (int i = 0; i < iters; i++) {
+        QueryBuilder q = randomQueryBuilder(List.of(textField), List.of(numericField), numDocs, 3);
+        if (randomBoolean()) {
+            new KnnSearchBuilder(
+                    vectorField,
+                    new float[] { randomFloat(), randomFloat(), randomFloat() },
+                    randomIntBetween(5, 10),
+                    50,
+                    randomBoolean() ? null : randomFloat()
+            ).addFilterQuery(q);
+        }
+        logger.info("Query: {}", q);
+        assertResponse(
+                prepareSearch().setQuery(q)
+                        .setTrackTotalHits(true)
+                        .setProfile(true)
+                        .setSearchType(SearchType.DFS_QUERY_THEN_FETCH)
+                        .setKnnSearch(randomList(2, 5, () -> new KnnSearchBuilder(
+                                vectorField,
+                                new float[] { randomFloat(), randomFloat(), randomFloat() },
+                                randomIntBetween(5, 10),
+                                50,
+                                randomBoolean() ? null : randomFloat()
+                        ))),
+                response -> {
+                    assertNotNull("Profile response element should not be null", response.getProfileResults());
+                    assertThat("Profile response should not be an empty array", response.getProfileResults().size(), not(0));
+                    for (Map.Entry<String, SearchProfileShardResult> shard : response.getProfileResults().entrySet()) {
+                        for (QueryProfileShardResult searchProfiles : shard.getValue().getQueryProfileResults()) {
+                            for (ProfileResult result : searchProfiles.getQueryResults()) {
+                                assertNotNull(result.getQueryName());
+                                assertNotNull(result.getLuceneDescription());
+                                assertThat(result.getTime(), greaterThan(0L));
+                            }
+                            CollectorResult result = searchProfiles.getCollectorResult();
+                            assertThat(result.getName(), is(not(emptyOrNullString())));
+                            assertThat(result.getTime(), greaterThan(0L));
+                        }
+                        SearchProfileDfsPhaseResult searchProfileDfsPhaseResult = shard.getValue().getSearchProfileDfsPhaseResult();
+                        assertThat(searchProfileDfsPhaseResult, is(notNullValue()));
+                        for (QueryProfileShardResult queryProfileShardResult : searchProfileDfsPhaseResult.getQueryProfileShardResult()) {
+                            for (ProfileResult result : queryProfileShardResult.getQueryResults()) {
+                                assertNotNull(result.getQueryName());
+                                assertNotNull(result.getLuceneDescription());
+                                assertThat(result.getTime(), greaterThan(0L));
+                            }
+                            CollectorResult result = queryProfileShardResult.getCollectorResult();
+                            assertThat(result.getName(), is(not(emptyOrNullString())));
+                            assertThat(result.getTime(), greaterThan(0L));
+                        }
+                        ProfileResult statsResult = searchProfileDfsPhaseResult.getDfsShardResult();
+                        assertThat(statsResult.getQueryName(), equalTo("statistics"));
+                    }
+                }
+        );
+    }
+}
+
+```
+t.getLuceneDescription());
+                                assertThat(result.getTime(), greaterThan(0L));
+                            }
+                            CollectorResult result = searchProfiles.getCollectorResult();
+                            assertThat(result.getName(), is(not(emptyOrNullString())));
+                            assertThat(result.getTime(), greaterThan(0L));
+                        }
+                        SearchProfileDfsPhaseResult searchProfileDfsPhaseResult = shard.getValue().getSearchProfileDfsPhaseResult();
+                        assertThat(searchProfileDfsPhaseResult, is(notNullValue()));
+                        for (QueryProfileShardResult queryProfileShardResult : searchProfileDfsPhaseResult.getQueryProfileShardResult()) {
+                            for (ProfileResult result : queryProfileShardResult.getQueryResults()) {
+                                assertNotNull(result.getQueryName());
+                                assertNotNull(result.getLuceneDescription());
+                                assertThat(result.getTime(), greaterThan(0L));
+                            }
+                            CollectorResult result = queryProfileShardResult.getCollectorResult();
+                            assertThat(result.getName(), is(not(emptyOrNullString())));
+                            assertThat(result.getTime(), greaterThan(0L));
+                        }
+                        ProfileResult statsResult = searchProfileDfsPhaseResult.getDfsShardResult();
+                        assertThat(statsResult.getQueryName(), equalTo("statistics"));
+                    }
+            );
+        }
+    }
+}
+```
+---
+title: "Refactoring"
+---
+
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more contributor
+license agreements. See the NOTICE file distributed with this work for
+additional information regarding copyright ownership. The ASF licenses this
+file to you under the Apache License, Version 2.0 (the "License"); you may not
+use this file except in compliance with the License. You may obtain a copy of
+the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+License for the specific language governing permissions and limitations under
+the License.
+-->
+
+# Refactoring
+
+Refactoring is a technique that involves changing the internal structure of a program without changing its external behavior.
+
+Refactoring is a good practice to improve the quality of the code. It is a good practice to do refactoring when the code is not working as expected.
+
+Refactoring is a good practice to do refactoring when the code is not working as expected. It is a good practice to do refactoring when the code is not working as expected.
+
+## Refactoring techniques
+
+Refactoring techniques are a set of techniques that help you to improve the quality of the code.
+
+### Extract Variable
+
+Extract Variable is a refactoring technique that extracts a variable from the code.
+
+The Extract Variable refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Variable refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Extract Method
+
+Extract Method is a refactoring technique that extracts a method from the code.
+
+The Extract Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Extract Class
+
+Extract Class is a refactoring technique that extracts a class from the code.
+
+The Extract Class refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Class refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Extract Interface
+
+Extract Interface is a refactoring technique that extracts an interface from the code.
+
+The Extract Interface refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Interface refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Extract Superclass
+
+Extract Superclass is a refactoring technique that extracts a superclass from the code.
+
+The Extract Superclass refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Superclass refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Extract Subclass
+
+Extract Subclass is a refactoring technique that extracts a subclass from the code.
+
+The Extract Subclass refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Subclass refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Extract Parameter
+
+Extract Parameter is a refactoring technique that extracts a parameter from the code.
+
+The Extract Parameter refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Parameter refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Extract Local Variable
+
+Extract Local Variable is a refactoring technique that extracts a local variable from the code.
+
+The Extract Local Variable refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Extract Local Variable refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Method
+
+Inline Method is a refactoring technique that inlines a method from the code.
+
+The Inline Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Class
+
+Inline Class is a refactoring technique that inlines a class from the code.
+
+The Inline Class refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Class refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Variable
+
+Inline Variable is a refactoring technique that inlines a variable from the code.
+
+The Inline Variable refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Variable refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Temp
+
+Inline Temp is a refactoring technique that inlines a temp from the code.
+
+The Inline Temp refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Temp refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Field
+
+Inline Field is a refactoring technique that inlines a field from the code.
+
+The Inline Field refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Field refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Constant
+
+Inline Constant is a refactoring technique that inlines a constant from the code.
+
+The Inline Constant refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Constant refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template
+
+Inline Template is a refactoring technique that inlines a template from the code.
+
+The Inline Template refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Method Body
+
+Inline Method Body is a refactoring technique that inlines a method body from the code.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template Body
+
+Inline Template Body is a refactoring technique that inlines a template body from the code.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method
+
+Inline Superclass Method is a refactoring technique that inlines a superclass method from the code.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method Body
+
+Inline Superclass Method Body is a refactoring technique that inlines a superclass method body from the code.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Field Body
+
+Inline Field Body is a refactoring technique that inlines a field body from the code.
+
+The Inline Field Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Field Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Constant Body
+
+Inline Constant Body is a refactoring technique that inlines a constant body from the code.
+
+The Inline Constant Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Constant Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template Body
+
+Inline Template Body is a refactoring technique that inlines a template body from the code.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Method Body
+
+Inline Method Body is a refactoring technique that inlines a method body from the code.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template Body
+
+Inline Template Body is a refactoring technique that inlines a template body from the code.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method
+
+Inline Superclass Method is a refactoring technique that inlines a superclass method from the code.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method Body
+
+Inline Superclass Method Body is a refactoring technique that inlines a superclass method body from the code.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Field Body
+
+Inline Field Body is a refactoring technique that inlines a field body from the code.
+
+The Inline Field Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Field Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Constant Body
+
+Inline Constant Body is a refactoring technique that inlines a constant body from the code.
+
+The Inline Constant Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Constant Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template Body
+
+Inline Template Body is a refactoring technique that inlines a template body from the code.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Method Body
+
+Inline Method Body is a refactoring technique that inlines a method body from the code.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template Body
+
+Inline Template Body is a refactoring technique that inlines a template body from the code.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method
+
+Inline Superclass Method is a refactoring technique that inlines a superclass method from the code.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method Body
+
+Inline Superclass Method Body is a refactoring technique that inlines a superclass method body from the code.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Field Body
+
+Inline Field Body is a refactoring technique that inlines a field body from the code.
+
+The Inline Field Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Field Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Constant Body
+
+Inline Constant Body is a refactoring technique that inlines a constant body from the code.
+
+The Inline Constant Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Constant Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template Body
+
+Inline Template Body is a refactoring technique that inlines a template body from the code.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Method Body
+
+Inline Method Body is a refactoring technique that inlines a method body from the code.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Template Body
+
+Inline Template Body is a refactoring technique that inlines a template body from the code.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Template Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method
+
+Inline Superclass Method is a refactoring technique that inlines a superclass method from the code.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Superclass Method Body
+
+Inline Superclass Method Body is a refactoring technique that inlines a superclass method body from the code.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+The Inline Superclass Method Body refactoring technique is a good practice to do refactoring when the code is not working as expected.
+
+### Inline Field Body
+
+Inline Field Body is a refactoring technique that inlines a field body from the code.
+
+The Inline Field Body refactoring technique is a good practice to do refactoring when the code is not working as expected

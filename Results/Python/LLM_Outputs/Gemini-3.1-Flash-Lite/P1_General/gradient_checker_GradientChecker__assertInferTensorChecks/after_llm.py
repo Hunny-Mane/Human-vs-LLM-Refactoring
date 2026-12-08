@@ -1,0 +1,275 @@
+## @package gradient_checker
+# Module caffe2.python.gradient_checker
+
+import os
+import numpy as np
+
+from caffe2.python import core, workspace, net_drawer
+from caffe2.proto import caffe2_pb2
+
+
+def getGradientForOp(op):
+    return core.GradientRegistry.GetGradientForOp(
+        op, [s + '_grad' for s in op.output])
+
+
+def _get_grad_blob(grad_map, input_to_check):
+    grad_blob = grad_map[input_to_check]
+
+    if isinstance(grad_blob, core.BlobReference):
+        return workspace.blobs[grad_blob]
+
+    assert isinstance(grad_blob, core.GradientSlice)
+    dense_grad = 'tmp_dense_grad'
+    sparse_to_dense_op = core.CreateOperator(
+        'SparseToDense',
+        [grad_blob.indices, grad_blob.values, input_to_check],
+        dense_grad,
+    )
+    workspace.RunOperatorOnce(sparse_to_dense_op)
+    return workspace.blobs[dense_grad]
+
+
+def _get_grad(net, outputs, outputs_with_grad, input_values, inputs_with_grads):
+    grad_net = net.Clone(net.Name() + "_copy")
+    grad_map = grad_net.AddGradientOperators(outputs_with_grad)
+
+    for name, value in (input_values or {}).items():
+        workspace.blobs[name] = value
+
+    for input_to_check in inputs_with_grads:
+        assert input_to_check in grad_map, (
+            '{} has no gradient, cannot check net gradient.'.format(
+                input_to_check))
+        assert str(input_to_check) in workspace.blobs
+
+    workspace.RunNetOnce(grad_net)
+    forward_results = [(output, workspace.blobs[output]) for output in outputs]
+    grads = {input_to_check: _get_grad_blob(grad_map, input_to_check)
+             for input_to_check in inputs_with_grads}
+
+    return forward_results, grads, grad_net
+
+
+def _assert_close(value1, value2, threshold, err_msg=''):
+    np.testing.assert_allclose(
+        value1, value2,
+        atol=threshold, rtol=threshold,
+        err_msg=err_msg,
+    )
+
+    delta = np.abs(value1 - value2).flatten()
+    return np.mean(delta), max(delta)
+
+
+class NetGradientChecker:
+    @staticmethod
+    def CompareNets(nets, outputs, outputs_with_grad_ids,
+                    inputs_with_grads, input_values=None,
+                    threshold=0.0000001, print_net_images=False):
+        def _get_output_with_grad_names(net_outputs):
+            return [net_outputs[i] for i in outputs_with_grad_ids]
+
+        if print_net_images:
+            for i, net in enumerate(nets):
+                png = net_drawer.GetPydotGraph(net).create_png()
+                with open(f"caffe2_net_forward_{i}{net.Name()}.png", 'wb') as f:
+                    f.write(png)
+
+        results = [
+            _get_grad(net, net_outputs,
+                      _get_output_with_grad_names(net_outputs),
+                      input_values, inputs_with_grads)
+            for net, net_outputs in zip(nets, outputs)
+        ]
+
+        if print_net_images:
+            _, _, backward_nets = zip(*results)
+            for i, net in enumerate(backward_nets):
+                png = net_drawer.GetPydotGraph(net).create_png()
+                with open(f"caffe2_net_{i}{net.Name()}.png", 'wb') as f:
+                    f.write(png)
+
+        first_net_results, first_net_grads, _ = results[0]
+        for net_results, net_grads, _ in results[1:]:
+            assert len(net_results) == len(first_net_results)
+            for idx, ((blob1, blob_value1), (blob2, blob_value2)) in enumerate(
+                    zip(first_net_results, net_results)):
+                _assert_close(
+                    blob_value1, blob_value2, threshold,
+                    err_msg=f"Different forward pass results for output id {idx}. "
+                    f"Corresponding output blobs: {blob1} and {blob2}")
+
+            assert net_grads.keys() == first_net_grads.keys()
+            for blob, blob_grad_value in net_grads.items():
+                _assert_close(
+                    first_net_grads[blob], blob_grad_value, threshold,
+                    err_msg=f"Different gradients for input {blob}")
+
+    @staticmethod
+    def Check(net, outputs_with_grad, input_values,
+              input_to_check, step_size=0.0001,
+              threshold=0.05, print_net=True):
+
+        net_results, net_grads, full_net = _get_grad(
+            net, [], outputs_with_grad, input_values, [input_to_check])
+        analytic_grad = net_grads[input_to_check]
+
+        def GetLoss(new_value):
+            workspace.blobs[input_to_check] = new_value
+            workspace.RunNetOnce(full_net)
+            return sum(workspace.blobs[output] for output in outputs_with_grad).sum()
+
+        def GetValue(dim, delta):
+            input_value = input_values[input_to_check].copy()
+            input_value.flat[dim] += delta
+            return input_value
+
+        grad_estimate = np.zeros_like(input_values[input_to_check])
+        for dim in range(input_values[input_to_check].size):
+            pos_loss = GetLoss(GetValue(dim, step_size))
+            neg_loss = GetLoss(GetValue(dim, -step_size))
+            grad_estimate.flat[dim] = (pos_loss - neg_loss) / step_size / 2
+
+        err_msg = f"Error in gradient check for net_copy {net.Name()}"
+        if print_net:
+            err_msg += f": {net.Proto()}"
+
+        return _assert_close(analytic_grad, grad_estimate, threshold, err_msg)
+
+
+class GradientChecker:
+    def __init__(
+        self,
+        stepsize,
+        threshold,
+        device_option=None,
+        workspace_name="gradient_check",
+        input_device_options=None,
+    ):
+        self._stepsize = stepsize
+        self._threshold = threshold
+        self._device_option = device_option or caffe2_pb2.DeviceOption()
+        self._workspace_name = workspace_name
+        self._input_device_options = input_device_options or {}
+
+    def GetLossAndGrad(
+        self, op, grad_ops, inputs, input_names, input_to_check, grad_name,
+        outputs_with_grads
+    ):
+        for i, name in enumerate(input_names):
+            workspace.FeedBlob(name, inputs[i],
+                               self._input_device_options.get(name, self._device_option))
+        x = inputs[input_to_check]
+        workspace.RunOperatorOnce(op)
+        loss = 0.
+        for idx in outputs_with_grads:
+            name = op.output[idx]
+            arr = workspace.FetchBlob(name)
+            loss += (arr**2).sum()
+            workspace.FeedBlob(name + '_grad', arr, self._device_option)
+        loss /= 2.
+        workspace.RunOperatorsOnce(grad_ops)
+        
+        if isinstance(grad_name, core.GradientSlice):
+            workspace.FeedBlob('zeros', np.zeros_like(x, dtype=np.float32))
+            workspace.FeedBlob('ones', np.ones(1, dtype=np.float32))
+            gv_cpu_op = core.CreateOperator('EnsureCPUOutput', grad_name.values, grad_name.values + '_cpu', device_option=self._device_option)
+            gi_cpu_op = core.CreateOperator('EnsureCPUOutput', grad_name.indices, grad_name.indices + '_cpu', device_option=self._device_option)
+            sparse_to_dense_op = core.CreateOperator('ScatterWeightedSum', ['zeros', 'ones', grad_name.indices + '_cpu', grad_name.values + '_cpu', 'ones'], 'zeros')
+            workspace.RunOperatorOnce(gv_cpu_op)
+            workspace.RunOperatorOnce(gi_cpu_op)
+            workspace.RunOperatorOnce(sparse_to_dense_op)
+            grad = workspace.FetchBlob('zeros')
+        else:
+            grad = workspace.FetchBlob(grad_name)
+        return loss, grad
+
+    def CheckSimple(
+        self,
+        op,
+        inputs,
+        input_to_check,
+        outputs_with_grads,
+        grad_ops=None,
+        input_device_options=None,
+        ensure_outputs_are_inferred=False,
+    ):
+        old_ws_name = workspace.CurrentWorkspace()
+        if self._workspace_name != old_ws_name:
+            workspace.SwitchWorkspace(self._workspace_name, True)
+
+        op.device_option.CopyFrom(self._device_option)
+        if grad_ops is None:
+            grad_ops, g_input = getGradientForOp(op)
+        else:
+            # Fallback for legacy calls
+            _, g_input = getGradientForOp(op)
+
+        _input_device_options = input_device_options or core.InferOpBlobDevicesAsDict(op)[0]
+        for i, arr in enumerate(inputs):
+            workspace.FeedBlob(op.input[i], arr, _input_device_options.get(op.input[i], self._device_option))
+
+        grad_name = g_input[input_to_check]
+        loss, grad = self.GetLossAndGrad(op, grad_ops, inputs, op.input, input_to_check, grad_name, outputs_with_grads)
+        
+        grad_estimate = np.zeros_like(inputs[input_to_check])
+        if grad_estimate.shape != grad.shape:
+            raise Exception(f"Mismatched gradient shapes: estimated ({grad_estimate.shape}), grad ({grad.shape})")
+
+        if ensure_outputs_are_inferred:
+            self._assertInferTensorChecks(op, grad_ops)
+
+        full_grad_check = os.getenv('CAFFE2_FULL_GRAD_CHECK') == '1'
+        dims_to_check = inputs[input_to_check].size
+        for current_dim in range(dims_to_check):
+            if not full_grad_check and 3 <= current_dim < dims_to_check - 3:
+                grad_estimate.flat[current_dim] = grad.flat[current_dim]
+                continue
+            
+            inputs[input_to_check].flat[current_dim] += self._stepsize
+            pos_loss, _ = self.GetLossAndGrad(op, grad_ops, inputs, op.input, input_to_check, grad_name, outputs_with_grads)
+            
+            inputs[input_to_check].flat[current_dim] -= self._stepsize * 2
+            neg_loss, _ = self.GetLossAndGrad(op, grad_ops, inputs, op.input, input_to_check, grad_name, outputs_with_grads)
+            
+            inputs[input_to_check].flat[current_dim] += self._stepsize
+            grad_estimate.flat[current_dim] = (pos_loss - neg_loss) / self._stepsize / 2
+            
+        fail_mat = ~np.isclose(grad, grad_estimate, atol=self._threshold, rtol=self._threshold)
+        if np.any(fail_mat):
+            idx = np.flatnonzero(fail_mat)
+            print('Failed. [idx, grad, grad_estimate] are:')
+            print(np.vstack([idx, grad.flat[idx], grad_estimate.flat[idx]]).T)
+            ret = False
+        else:
+            ret = True
+            
+        if self._workspace_name != old_ws_name:
+            workspace.ResetWorkspace()
+            workspace.SwitchWorkspace(old_ws_name)
+        return ret, grad, grad_estimate
+
+    def _assertInferTensorChecks(self, op, grad_ops):
+        tmp_net = caffe2_pb2.NetDef()
+        tmp_net.op.extend([op])
+        tmp_net.op.extend(grad_ops)
+        inferred_shapes, inferred_types = workspace.InferShapesAndTypes([tmp_net], nets_proto=True)
+
+        outputs = {out for grad_op in grad_ops for out in grad_op.output}
+        for output in outputs:
+            if output not in inferred_shapes:
+                raise Exception(f"expected output {output} to be inferred")
+            blob = workspace.FetchBlob(output)
+            if list(blob.shape) != list(inferred_shapes[output]):
+                raise Exception(f"Mismatched inferred shape: want({blob.shape}), got({inferred_shapes[output]})")
+
+            dtype_map = {
+                np.dtype('float64'): caffe2_pb2.TensorProto.DOUBLE,
+                np.dtype('float32'): caffe2_pb2.TensorProto.FLOAT,
+                np.dtype('int32'): caffe2_pb2.TensorProto.INT32,
+                np.dtype('int64'): caffe2_pb2.TensorProto.INT64,
+            }
+            correct_type = dtype_map.get(blob.dtype, f"unknown {blob.dtype}") if isinstance(blob, np.ndarray) else str(type(blob))
+            if correct_type != inferred_types[output]:
+                raise Exception(f"Mismatched inferred type: want({correct_type}), got({inferred_types[output]})")

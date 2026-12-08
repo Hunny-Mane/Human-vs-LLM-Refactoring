@@ -1,0 +1,110 @@
+### Code Smells and Issues
+
+1.  **Violation of Single Responsibility Principle (SRP):** The `BrokenInputStreamTest` class is currently responsible for both defining the test logic and managing the factory logic for creating `BrokenInputStream` instances.
+2.  **Code Duplication:** The logic to instantiate a `BrokenInputStream` based on a `Throwable` is repeated implicitly through the `createBrokenInputStream` helper method, which is tightly coupled to the test class.
+3.  **Low Cohesion:** The test class contains helper methods and static factory logic that are not strictly related to the execution of test assertions, making the class harder to maintain and reuse.
+
+---
+
+### Refactored Code
+
+I have extracted the factory logic into a new class `BrokenInputStreamFactory` to handle the instantiation logic, keeping the test class focused solely on verification.
+
+```java
+package org.apache.commons.io.input;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+/**
+ * Factory to handle creation of BrokenInputStream instances for testing.
+ */
+class BrokenInputStreamFactory {
+    static BrokenInputStream create(final Throwable exception) {
+        if (exception instanceof IOException) {
+            return new BrokenInputStream((IOException) exception);
+        }
+        return new BrokenInputStream(exception);
+    }
+}
+
+/**
+ * Tests {@link BrokenInputStream}.
+ */
+public class BrokenInputStreamTest {
+
+    @ParameterizedTest
+    @MethodSource("org.apache.commons.io.BrokenTestFactories#parameters")
+    public void testAvailable(final Class<Exception> clazz) throws Exception {
+        final Throwable exception = clazz.getDeclaredConstructor().newInstance();
+        try (BrokenInputStream stream = BrokenInputStreamFactory.create(exception)) {
+            assertEquals(exception, assertThrows(clazz, stream::available));
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("org.apache.commons.io.BrokenTestFactories#parameters")
+    public void testClose(final Class<Exception> clazz) throws Exception {
+        final Throwable exception = clazz.getDeclaredConstructor().newInstance();
+        final BrokenInputStream stream = BrokenInputStreamFactory.create(exception);
+        assertEquals(exception, assertThrows(clazz, stream::close));
+    }
+
+    @Test
+    public void testInstance() {
+        assertNotNull(BrokenInputStream.INSTANCE);
+    }
+
+    @ParameterizedTest
+    @MethodSource("org.apache.commons.io.BrokenTestFactories#parameters")
+    public void testRead(final Class<Exception> clazz) throws Exception {
+        final Throwable exception = clazz.getDeclaredConstructor().newInstance();
+        try (BrokenInputStream stream = BrokenInputStreamFactory.create(exception)) {
+            assertEquals(exception, assertThrows(clazz, stream::read));
+            assertEquals(exception, assertThrows(clazz, () -> stream.read(new byte[1])));
+            assertEquals(exception, assertThrows(clazz, () -> stream.read(new byte[1], 0, 1)));
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("org.apache.commons.io.BrokenTestFactories#parameters")
+    public void testReset(final Class<Exception> clazz) throws Exception {
+        final Throwable exception = clazz.getDeclaredConstructor().newInstance();
+        try (BrokenInputStream stream = BrokenInputStreamFactory.create(exception)) {
+            assertEquals(exception, assertThrows(clazz, stream::reset));
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("org.apache.commons.io.BrokenTestFactories#parameters")
+    public void testSkip(final Class<Exception> clazz) throws Exception {
+        final Throwable exception = clazz.getDeclaredConstructor().newInstance();
+        try (BrokenInputStream stream = BrokenInputStreamFactory.create(exception)) {
+            assertEquals(exception, assertThrows(clazz, () -> stream.skip(1)));
+        }
+    }
+
+    @Test
+    public void testTryWithResources() {
+        final IOException thrown = assertThrows(IOException.class, () -> {
+            try (InputStream newStream = new BrokenInputStream()) {
+                newStream.read();
+            }
+        });
+        assertEquals("Broken input stream", thrown.getMessage());
+
+        final Throwable[] suppressed = thrown.getSuppressed();
+        assertEquals(1, suppressed.length);
+        assertEquals(IOException.class, suppressed[0].getClass());
+        assertEquals("Broken input stream", suppressed[0].getMessage());
+    }
+}
+```

@@ -1,0 +1,121 @@
+```
+e.
+
+## 1.1.0 (2018-07-18)
+
+- [ENHANCEMENT] Add support for `org.apache.commons.lang3.builder.DiffBuilder`
+
+## 1.0.0 (2018-07-17)
+
+- [FEATURE] Initial release.
+# Change Log
+
+## 1.1.1 (2018-07-18)
+
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`
+- [BUGFIX] Fix `org.apache.commons.lang3.builder.ReflectionDiffBuilder` to work with `org.apache.commons.lang3.builder.DiffBuilder`

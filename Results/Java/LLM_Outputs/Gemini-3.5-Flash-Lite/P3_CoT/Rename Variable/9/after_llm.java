@@ -1,0 +1,2 @@
+### Code Smells / Issues Addressed:
+1. **Unclear or overly abbreviated variable names**: Names like `pos`, `expr1`, `next`, or `token` can be made more descriptive based on their actual context and scope (e.g., `savedPosition`, `nextToken`,

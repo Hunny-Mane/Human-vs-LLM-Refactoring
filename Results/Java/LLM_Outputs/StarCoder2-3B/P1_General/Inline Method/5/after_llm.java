@@ -1,0 +1,79 @@
+# 1.1.0
+
+## 1.1.0-SNAPSHOT
+
+### Bug
+
+- [FLINK-23830](https://issues.apache.org/jira/browse/FLINK-23830) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23834](https://issues.apache.org/jira/browse/FLINK-23834) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23835](https://issues.apache.org/jira/browse/FLINK-23835) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23836](https://issues.apache.org/jira/browse/FLINK-23836) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23837](https://issues.apache.org/jira/browse/FLINK-23837) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23838](https://issues.apache.org/jira/browse/FLINK-23838) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23839](https://issues.apache.org/jira/browse/FLINK-23839) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23840](https://issues.apache.org/jira/browse/FLINK-23840) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23841](https://issues.apache.org/jira/browse/FLINK-23841) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23842](https://issues.apache.org/jira/browse/FLINK-23842) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23843](https://issues.apache.org/jira/browse/FLINK-23843) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23844](https://issues.apache.org/jira/browse/FLINK-23844) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23845](https://issues.apache.org/jira/browse/FLINK-23845) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23846](https://issues.apache.org/jira/browse/FLINK-23846) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23847](https://issues.apache.org/jira/browse/FLINK-23847) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23848](https://issues.apache.org/jira/browse/FLINK-23848) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23849](https://issues.apache.org/jira/browse/FLINK-23849) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23850](https://issues.apache.org/jira/browse/FLINK-23850) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23851](https://issues.apache.org/jira/browse/FLINK-23851) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23852](https://issues.apache.org/jira/browse/FLINK-23852) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23853](https://issues.apache.org/jira/browse/FLINK-23853) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23854](https://issues.apache.org/jira/browse/FLINK-23854) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23855](https://issues.apache.org/jira/browse/FLINK-23855) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23856](https://issues.apache.org/jira/browse/FLINK-23856) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23857](https://issues.apache.org/jira/browse/FLINK-23857) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23858](https://issues.apache.org/jira/browse/FLINK-23858) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23859](https://issues.apache.org/jira/browse/FLINK-23859) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23860](https://issues.apache.org/jira/browse/FLINK-23860) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23861](https://issues.apache.org/jira/browse/FLINK-23861) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23862](https://issues.apache.org/jira/browse/FLINK-23862) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23863](https://issues.apache.org/jira/browse/FLINK-23863) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23864](https://issues.apache.org/jira/browse/FLINK-23864) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23865](https://issues.apache.org/jira/browse/FLINK-23865) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23866](https://issues.apache.org/jira/browse/FLINK-23866) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23867](https://issues.apache.org/jira/browse/FLINK-23867) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23868](https://issues.apache.org/jira/browse/FLINK-23868) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23869](https://issues.apache.org/jira/browse/FLINK-23869) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23870](https://issues.apache.org/jira/browse/FLINK-23870) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23871](https://issues.apache.org/jira/browse/FLINK-23871) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23872](https://issues.apache.org/jira/browse/FLINK-23872) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23873](https://issues.apache.org/jira/browse/FLINK-23873) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23874](https://issues.apache.org/jira/browse/FLINK-23874) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23875](https://issues.apache.org/jira/browse/FLINK-23875) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23876](https://issues.apache.org/jira/browse/FLINK-23876) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23877](https://issues.apache.org/jira/browse/FLINK-23877) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23878](https://issues.apache.org/jira/browse/FLINK-23878) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23879](https://issues.apache.org/jira/browse/FLINK-23879) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23880](https://issues.apache.org/jira/browse/FLINK-23880) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23881](https://issues.apache.org/jira/browse/FLINK-23881) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23882](https://issues.apache.org/jira/browse/FLINK-23882) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23883](https://issues.apache.org/jira/browse/FLINK-23883) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23884](https://issues.apache.org/jira/browse/FLINK-23884) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23885](https://issues.apache.org/jira/browse/FLINK-23885) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23886](https://issues.apache.org/jira/browse/FLINK-23886) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23887](https://issues.apache.org/jira/browse/FLINK-23887) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23888](https://issues.apache.org/jira/browse/FLINK-23888) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23889](https://issues.apache.org/jira/browse/FLINK-23889) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23890](https://issues.apache.org/jira/browse/FLINK-23890) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23891](https://issues.apache.org/jira/browse/FLINK-23891) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23892](https://issues.apache.org/jira/browse/FLINK-23892) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23893](https://issues.apache.org/jira/browse/FLINK-23893) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23894](https://issues.apache.org/jira/browse/FLINK-23894) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23895](https://issues.apache.org/jira/browse/FLINK-23895) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23896](https://issues.apache.org/jira/browse/FLINK-23896) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23897](https://issues.apache.org/jira/browse/FLINK-23897) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23898](https://issues.apache.org/jira/browse/FLINK-23898) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23899](https://issues.apache.org/jira/browse/FLINK-23899) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23900](https://issues.apache.org/jira/browse/FLINK-23900) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23901](https://issues.apache.org/jira/browse/FLINK-23901) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23902](https://issues.apache.org/jira/browse/FLINK-23902) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23903](https://issues.apache.org/jira/browse/FLINK-23903) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23904](https://issues.apache.org/jira/browse/FLINK-23904) - [Table API] Fix the issue that the `TableEnvironment.registerFunction` method does not work when the function name contains a dot.
+- [FLINK-23

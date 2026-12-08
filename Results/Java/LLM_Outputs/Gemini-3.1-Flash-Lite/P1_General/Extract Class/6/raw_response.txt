@@ -1,0 +1,198 @@
+```java
+package org.apache.hadoop.fs.azurebfs.services;
+
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.HttpURLConnection;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
+import java.util.ArrayList;
+
+import org.assertj.core.api.Assertions;
+import org.junit.Test;
+import org.mockito.Mockito;
+import org.mockito.stubbing.Stubber;
+
+import org.apache.hadoop.fs.azurebfs.utils.TracingContext;
+
+import static java.net.HttpURLConnection.HTTP_BAD_REQUEST;
+import static java.net.HttpURLConnection.HTTP_INTERNAL_ERROR;
+import static java.net.HttpURLConnection.HTTP_OK;
+import static java.net.HttpURLConnection.HTTP_UNAVAILABLE;
+import static org.apache.hadoop.fs.azure.AzureAuthType.OAuth;
+import static org.apache.hadoop.fs.azurebfs.contracts.services.AzureServiceErrorCode.EGRESS_OVER_ACCOUNT_LIMIT;
+import static org.apache.hadoop.fs.azurebfs.contracts.services.AzureServiceErrorCode.INGRESS_OVER_ACCOUNT_LIMIT;
+import static org.apache.hadoop.fs.azurebfs.services.RetryReasonConstants.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.nullable;
+
+public class TestAbfsRestOperationMockFailures {
+
+    @Test
+    public void testClientRequestIdForConnectTimeoutRetry() throws Exception {
+        testClientRequestIdForTimeoutRetry(
+                new Exception[]{new SocketTimeoutException(CONNECTION_TIMEOUT_JDK_MESSAGE)},
+                new String[]{CONNECTION_TIMEOUT_ABBREVIATION}, 1);
+    }
+
+    @Test
+    public void testClientRequestIdForConnectAndReadTimeoutRetry() throws Exception {
+        testClientRequestIdForTimeoutRetry(
+                new Exception[]{new SocketTimeoutException(CONNECTION_TIMEOUT_JDK_MESSAGE), new SocketTimeoutException(READ_TIMEOUT_JDK_MESSAGE)},
+                new String[]{CONNECTION_TIMEOUT_ABBREVIATION, READ_TIMEOUT_ABBREVIATION}, 2);
+    }
+
+    @Test
+    public void testClientRequestIdForReadTimeoutRetry() throws Exception {
+        testClientRequestIdForTimeoutRetry(
+                new Exception[]{new SocketTimeoutException(READ_TIMEOUT_JDK_MESSAGE)},
+                new String[]{READ_TIMEOUT_ABBREVIATION}, 1);
+    }
+
+    @Test
+    public void testClientRequestIdForUnknownHostRetry() throws Exception {
+        testClientRequestIdForTimeoutRetry(
+                new Exception[]{new UnknownHostException()},
+                new String[]{UNKNOWN_HOST_EXCEPTION_ABBREVIATION}, 1);
+    }
+
+    @Test
+    public void testClientRequestIdForConnectionResetRetry() throws Exception {
+        testClientRequestIdForTimeoutRetry(
+                new Exception[]{new SocketTimeoutException(CONNECTION_RESET_MESSAGE + " by peer")},
+                new String[]{CONNECTION_RESET_ABBREVIATION}, 1);
+    }
+
+    @Test
+    public void testClientRequestIdForUnknownSocketExRetry() throws Exception {
+        testClientRequestIdForTimeoutRetry(
+                new Exception[]{new SocketException("unknown")},
+                new String[]{SOCKET_EXCEPTION_ABBREVIATION}, 1);
+    }
+
+    @Test
+    public void testClientRequestIdForIOERetry() throws Exception {
+        testClientRequestIdForTimeoutRetry(
+                new Exception[]{new InterruptedIOException()},
+                new String[]{IO_EXCEPTION_ABBREVIATION}, 1);
+    }
+
+    @Test
+    public void testClientRequestIdFor400Retry() throws Exception {
+        testClientRequestIdForStatusRetry(HTTP_BAD_REQUEST, "", "400");
+    }
+
+    @Test
+    public void testClientRequestIdFor500Retry() throws Exception {
+        testClientRequestIdForStatusRetry(HTTP_INTERNAL_ERROR, "", "500");
+    }
+
+    @Test
+    public void testClientRequestIdFor503INGRetry() throws Exception {
+        testClientRequestIdForStatusRetry(HTTP_UNAVAILABLE, INGRESS_OVER_ACCOUNT_LIMIT.getErrorMessage(), INGRESS_LIMIT_BREACH_ABBREVIATION);
+    }
+
+    @Test
+    public void testClientRequestIdFor503egrRetry() throws Exception {
+        testClientRequestIdForStatusRetry(HTTP_UNAVAILABLE, EGRESS_OVER_ACCOUNT_LIMIT.getErrorMessage(), EGRESS_LIMIT_BREACH_ABBREVIATION);
+    }
+
+    @Test
+    public void testClientRequestIdFor503OPRRetry() throws Exception {
+        testClientRequestIdForStatusRetry(HTTP_UNAVAILABLE, OPERATION_BREACH_MESSAGE, OPERATION_LIMIT_BREACH_ABBREVIATION);
+    }
+
+    @Test
+    public void testClientRequestIdFor503OtherRetry() throws Exception {
+        testClientRequestIdForStatusRetry(HTTP_UNAVAILABLE, "Other.", "503");
+    }
+
+    private void testClientRequestIdForStatusRetry(int status, String serverErrorMessage, String keyExpected) throws Exception {
+        AbfsClient abfsClient = Mockito.mock(AbfsClient.class);
+        ExponentialRetryPolicy retryPolicy = Mockito.mock(ExponentialRetryPolicy.class);
+        addGeneralMockBehaviourToAbfsClient(abfsClient, retryPolicy);
+
+        AbfsRestOperation abfsRestOperation = Mockito.spy(new AbfsRestOperation(AbfsRestOperationType.ReadFile, abfsClient, "PUT", null, new ArrayList<>()));
+        AbfsHttpOperation httpOperation = Mockito.mock(AbfsHttpOperation.class);
+        addGeneralMockBehaviourToRestOpAndHttpOp(abfsRestOperation, httpOperation);
+
+        Mockito.doNothing().when(httpOperation).processResponse(nullable(byte[].class), nullable(int.class), nullable(int.class));
+
+        int[] statusCount = {0};
+        Mockito.doAnswer(answer -> statusCount[0]++ <= 5 ? status : HTTP_OK).when(httpOperation).getStatusCode();
+        Mockito.doReturn(serverErrorMessage).when(httpOperation).getStorageErrorMessage();
+
+        TracingContext tracingContext = Mockito.mock(TracingContext.class);
+        Mockito.doNothing().when(tracingContext).setRetryCount(nullable(int.class));
+        Mockito.doReturn(tracingContext).when(abfsRestOperation).createNewTracingContext(any());
+
+        int[] count = {0};
+        Mockito.doAnswer(invocationOnMock -> {
+            if (count[0] == 1) {
+                Assertions.assertThat((String) invocationOnMock.getArgument(1)).isEqualTo(keyExpected);
+            }
+            count[0]++;
+            return null;
+        }).when(tracingContext).constructHeader(any(), any());
+
+        abfsRestOperation.execute(tracingContext);
+        Assertions.assertThat(count[0]).isEqualTo(2);
+    }
+
+    private void testClientRequestIdForTimeoutRetry(Exception[] exceptions, String[] abbreviationsExpected, int len) throws Exception {
+        AbfsClient abfsClient = Mockito.mock(AbfsClient.class);
+        ExponentialRetryPolicy retryPolicy = Mockito.mock(ExponentialRetryPolicy.class);
+        addGeneralMockBehaviourToAbfsClient(abfsClient, retryPolicy);
+
+        AbfsRestOperation abfsRestOperation = Mockito.spy(new AbfsRestOperation(AbfsRestOperationType.ReadFile, abfsClient, "PUT", null, new ArrayList<>()));
+        AbfsHttpOperation httpOperation = Mockito.mock(AbfsHttpOperation.class);
+        addGeneralMockBehaviourToRestOpAndHttpOp(abfsRestOperation, httpOperation);
+
+        Stubber stubber = Mockito.doThrow(exceptions[0]);
+        for (int iteration = 1; iteration < len; iteration++) {
+            stubber = stubber.doThrow(exceptions[iteration]);
+        }
+        stubber.doNothing().when(httpOperation).processResponse(nullable(byte[].class), nullable(int.class), nullable(int.class));
+
+        Mockito.doReturn(HTTP_OK).when(httpOperation).getStatusCode();
+        TracingContext tracingContext = Mockito.mock(TracingContext.class);
+        Mockito.doNothing().when(tracingContext).setRetryCount(nullable(int.class));
+        Mockito.doReturn(tracingContext).when(abfsRestOperation).createNewTracingContext(any());
+
+        int[] count = {0};
+        Mockito.doAnswer(invocationOnMock -> {
+            if (count[0] > 0 && count[0] <= len) {
+                Assertions.assertThat((String) invocationOnMock.getArgument(1)).isEqualTo(abbreviationsExpected[count[0] - 1]);
+            }
+            count[0]++;
+            return null;
+        }).when(tracingContext).constructHeader(any(), any());
+
+        abfsRestOperation.execute(tracingContext);
+        Assertions.assertThat(count[0]).isEqualTo(len + 1);
+    }
+
+    public static void addGeneralMockBehaviourToRestOpAndHttpOp(final AbfsRestOperation abfsRestOperation, final AbfsHttpOperation httpOperation) throws IOException {
+        HttpURLConnection httpURLConnection = Mockito.mock(HttpURLConnection.class);
+        Mockito.doNothing().when(httpURLConnection).setRequestProperty(nullable(String.class), nullable(String.class));
+        Mockito.doReturn(httpURLConnection).when(httpOperation).getConnection();
+        Mockito.doReturn("").when(abfsRestOperation).getClientLatency();
+        Mockito.doReturn(httpOperation).when(abfsRestOperation).createHttpOperation();
+    }
+
+    public static void addGeneralMockBehaviourToAbfsClient(final AbfsClient abfsClient, final ExponentialRetryPolicy retryPolicy) throws IOException {
+        Mockito.doReturn(OAuth).when(abfsClient).getAuthType();
+        Mockito.doReturn("").when(abfsClient).getAccessToken();
+        AbfsThrottlingIntercept intercept = Mockito.mock(AbfsThrottlingIntercept.class);
+        Mockito.doReturn(intercept).when(abfsClient).getIntercept();
+        Mockito.doNothing().when(intercept).sendingRequest(any(), nullable(AbfsCounters.class));
+        Mockito.doNothing().when(intercept).updateMetrics(any(), any());
+        Mockito.doReturn(retryPolicy).when(abfsClient).getRetryPolicy();
+        Mockito.doReturn(true).when(retryPolicy).shouldRetry(nullable(Integer.class), nullable(Integer.class));
+        Mockito.doReturn(false).when(retryPolicy).shouldRetry(0, HTTP_OK);
+        Mockito.doReturn(false).when(retryPolicy).shouldRetry(1, HTTP_OK);
+        Mockito.doReturn(false).when(retryPolicy).shouldRetry(2, HTTP_OK);
+    }
+}
+```

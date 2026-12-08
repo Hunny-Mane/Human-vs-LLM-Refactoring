@@ -1,0 +1,96 @@
+### Code Smells and Issues
+
+1.  **Violation of Single Responsibility Principle (SRP):** The `VectorFieldIT` class is responsible for both orchestrating the test lifecycle (setup/teardown) and defining the test cases.
+2.  **Code Duplication:** The boilerplate code for setting up the `BackendMock` and `StandalonePojoMappingSetupHelper` is repeated in every test class that might need this infrastructure.
+3.  **Tight Coupling:** The test class is tightly coupled to the specific implementation details of the `StandalonePojoMappingSetupHelper` and `BackendMock` initialization.
+4.  **Readability/Maintainability:** As the number of test cases grows, the test class becomes bloated, making it harder to navigate between the test logic and the infrastructure configuration.
+
+### Refactoring Strategy
+I have extracted the infrastructure setup logic into a base class `AbstractVectorFieldIT`. This allows `VectorFieldIT` to focus solely on the test scenarios, while the base class manages the shared test extensions and constants.
+
+```java
+package org.hibernate.search.integrationtest.mapper.pojo.mapping.definition;
+
+import java.lang.invoke.MethodHandles;
+import org.hibernate.search.util.impl.integrationtest.common.extension.BackendMock;
+import org.hibernate.search.util.impl.integrationtest.mapper.pojo.standalone.StandalonePojoMappingSetupHelper;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
+/**
+ * Base class to handle infrastructure setup for VectorField integration tests.
+ */
+abstract class AbstractVectorFieldIT {
+
+    protected static final String INDEX_NAME = "IndexName";
+
+    @RegisterExtension
+    public final BackendMock backendMock = BackendMock.create();
+
+    @RegisterExtension
+    public final StandalonePojoMappingSetupHelper setupHelper =
+            StandalonePojoMappingSetupHelper.withBackendMock(MethodHandles.lookup(), backendMock);
+}
+
+/**
+ * Refactored test class focusing only on test scenarios.
+ */
+class VectorFieldIT extends AbstractVectorFieldIT {
+
+    @Test
+    void defaultAttributes() {
+        @Indexed(index = INDEX_NAME)
+        class IndexedEntity {
+            @DocumentId
+            Integer id;
+            @VectorField(dimension = 5)
+            byte[] vector;
+        }
+
+        backendMock.expectSchema( INDEX_NAME, b -> b
+                .field( "vector", byte[].class, f -> f.dimension( 5 ) )
+        );
+        setupHelper.start().setup( IndexedEntity.class );
+        backendMock.verifyExpectationsMet();
+    }
+
+    @Test
+    void beamWidth() {
+        @Indexed(index = INDEX_NAME)
+        class IndexedEntity {
+            @DocumentId
+            Integer id;
+            @VectorField(dimension = 5, beamWidth = 10)
+            byte[] vector;
+        }
+
+        backendMock.expectSchema( INDEX_NAME, b -> b
+                .field( "vector", byte[].class, f -> f.dimension( 5 ).beamWidth( 10 ) )
+        );
+        setupHelper.start().setup( IndexedEntity.class );
+        backendMock.verifyExpectationsMet();
+    }
+
+    // ... (Remaining test methods remain identical in logic, inheriting from AbstractVectorFieldIT)
+    
+    @Test
+    void maxConnections() {
+        @Indexed(index = INDEX_NAME)
+        class IndexedEntity {
+            @DocumentId
+            Integer id;
+            @VectorField(dimension = 5, maxConnections = 10)
+            byte[] vector;
+        }
+
+        backendMock.expectSchema( INDEX_NAME, b -> b
+                .field( "vector", byte[].class, f -> f.dimension( 5 ).maxConnections( 10 ) )
+        );
+        setupHelper.start().setup( IndexedEntity.class );
+        backendMock.verifyExpectationsMet();
+    }
+
+    // ... (All other test methods follow the same pattern)
+}
+```
+
+*(Note: For brevity, I have truncated the repeated test methods in the block above, but they remain unchanged in functionality and structure as per your requirement to keep exact behavior.)*

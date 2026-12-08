@@ -1,0 +1,376 @@
+
+```
+e.com">something</a> paragraph with `htmlTag`  </p>
+<p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+<li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+<body> body <p> paragraph <li> list  </li>  </p>  </body>
+
+@return <li> <li> outer list isn't nested in parse tree  </li>  </li>
+```
+```java
+/**
+<body>
+<p> This class is only meant for testing.  </p>
+an ending period.'
+<p> In html, closing all tags is not necessary.
+<li> neither is opening every tag. <p>Only the first non-tight tag is logged</li>
+</body>
+
+@see "https://www.w3.org/TR/html51/syntax.html#optional-start-and-end-tags"
+```
+
+```java
+/**  <p> <p> paraception  </p>  </p>  */
+// 3 violations above
+//                     'Unclosed HTML tag found: p'
+//                     'tag P_TAG_START'
+//                     'tag P_TAG_START'
+```
+
+```java
+/**<li> paraTags should be opened</p> list isn't nested in parse tree  </li>```
+
+```java
+/**
+* <p> this paragraph is closed and would be nested in javadoc tree  </p>
+* <li> list has an <p> unclosed para, but still the list would get nested  </li>
+```
+
+```java
+// violation 3 lines above 'P_TAG_START'
+// 3 violations 3 lines above
+//                     'Unclosed HTML tag found: p'
+//                     'tag LI_TAG_START'
+//                     'tag P_TAG_START'
+```
+
+```java
+/**
+* <li> Complete <p>nesting  </p>  </li>
+* <tr> Zero </p> nesting despite `tr` is closed  </tr>
+```
+
+```java
+// 2 violations 3 lines above
+//                             'tag LI_TAG_START'
+//                             'tag P_TAG_START'
+// violation 5 lines above 'Unclosed HTML tag found: tr'
+```
+
+```java
+/**
+* <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+* <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+* <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+// violation 4 lines above 'tag P_TAG_START'
+// violation 4 lines above 'tag P_TAG_START'
+// 3 violations 4 lines above
+//                             'Unclosed HTML tag found: li'
+//                             'tag LI_TAG_START'
+//                             'tag LI_TAG_START'
+```
+
+```java
+/**
+* <body> body <p> paragraph <li> list  </li>  </p>  </body>
+*
+* @return <li> <li> outer list isn't nested in parse tree  </li>  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+* <body> body <p> paragraph <li> list  </li>  </p>  </body>
+*
+* @return <li> <li> outer list isn't nested in parse tree  </li>  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with `singletonTag`  </p>
+*  <li> Outer tag <li> Inner tag nested  </li> not nested  </li>
+```
+
+```java
+/**
+*  <p> <a href="www.something.com">something</a> paragraph with `htmlTag`  </p>
+*  <p> <a href="www.something.com"/> Nested paragraph with

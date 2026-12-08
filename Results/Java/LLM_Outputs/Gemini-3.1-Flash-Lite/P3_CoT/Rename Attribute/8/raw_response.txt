@@ -1,0 +1,91 @@
+### Code Smells and Issues
+
+1.  **Inconsistent Naming**: The constructor parameter is named `maxConnection`, but the class field is named `maxConn`. This creates cognitive dissonance and makes the code harder to follow.
+2.  **Inconsistent Logging/Representation**: In the `toString()` method, the field is labeled as `maxConnection=`, but the internal variable is `maxConn`. This mismatch between the internal variable name and the external representation is confusing.
+3.  **Naming Ambiguity**: While `maxConn` is a common abbreviation in Lucene, `maxConnection` is more descriptive and aligns with the terminology used in the constructor and the `toString` output.
+
+### Refactored Code
+
+I have renamed the field `maxConn` to `maxConnection` to ensure consistency across the constructor, the field declaration, the `equals`/`hashCode` methods, and the `toString` output.
+
+```java
+package org.hibernate.search.backend.lucene.lowlevel.codec.impl;
+
+import static org.apache.lucene.util.hnsw.HnswGraphBuilder.DEFAULT_BEAM_WIDTH;
+import static org.apache.lucene.util.hnsw.HnswGraphBuilder.DEFAULT_MAX_CONN;
+
+import java.io.IOException;
+import java.util.Objects;
+
+import org.apache.lucene.codecs.KnnVectorsFormat;
+import org.apache.lucene.codecs.KnnVectorsReader;
+import org.apache.lucene.codecs.KnnVectorsWriter;
+import org.apache.lucene.codecs.lucene95.Lucene95HnswVectorsFormat;
+import org.apache.lucene.index.SegmentReadState;
+import org.apache.lucene.index.SegmentWriteState;
+
+public class HibernateSearchKnnVectorsFormat extends KnnVectorsFormat {
+    public static final int DEFAULT_MAX_DIMENSIONS = KnnVectorsFormat.DEFAULT_MAX_DIMENSIONS;
+    private static final KnnVectorsFormat DEFAULT_KNN_VECTORS_FORMAT = new HibernateSearchKnnVectorsFormat();
+
+    public static KnnVectorsFormat defaultFormat() {
+        return DEFAULT_KNN_VECTORS_FORMAT;
+    }
+
+    private final KnnVectorsFormat delegate;
+    private final int maxConnection;
+    private final int beamWidth;
+
+    public HibernateSearchKnnVectorsFormat() {
+        this( DEFAULT_MAX_CONN, DEFAULT_BEAM_WIDTH );
+    }
+
+    public HibernateSearchKnnVectorsFormat(int maxConnection, int beamWidth) {
+        super( HibernateSearchKnnVectorsFormat.class.getSimpleName() );
+        this.delegate = new Lucene95HnswVectorsFormat( maxConnection, beamWidth );
+        this.maxConnection = maxConnection;
+        this.beamWidth = beamWidth;
+    }
+
+    @Override
+    public KnnVectorsWriter fieldsWriter(SegmentWriteState state) throws IOException {
+        return delegate.fieldsWriter( state );
+    }
+
+    @Override
+    public KnnVectorsReader fieldsReader(SegmentReadState state) throws IOException {
+        return delegate.fieldsReader( state );
+    }
+
+    @Override
+    public int getMaxDimensions(String fieldName) {
+        // TODO : vector : we can make this configurable, apparently there are models that produce larger vectors than this default allows.
+        return DEFAULT_MAX_DIMENSIONS;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if ( this == o ) {
+            return true;
+        }
+        if ( o == null || getClass() != o.getClass() ) {
+            return false;
+        }
+        HibernateSearchKnnVectorsFormat that = (HibernateSearchKnnVectorsFormat) o;
+        return maxConnection == that.maxConnection && beamWidth == that.beamWidth;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(maxConnection, beamWidth );
+    }
+
+    @Override
+    public String toString() {
+        return "HibernateSearchKnnVectorsFormat{" +
+                "maxConnection=" + maxConnection +
+                ", beamWidth=" + beamWidth +
+                '}';
+    }
+}
+```

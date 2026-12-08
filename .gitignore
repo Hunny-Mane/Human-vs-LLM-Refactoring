@@ -1,0 +1,13 @@
+# Secrets (NEVER commit your real API keys!)
+.env
+
+# External binaries & cloned benchmark datasets (linked in README.md)
+tools/
+Java Dataset/
+Python Dataset/
+
+# Python / OS caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

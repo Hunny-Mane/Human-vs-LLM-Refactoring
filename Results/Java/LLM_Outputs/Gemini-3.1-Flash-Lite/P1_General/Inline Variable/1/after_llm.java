@@ -1,0 +1,359 @@
+package org.apache.lucene.search.highlight;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.apache.lucene.analysis.CachingTokenFilter;
+import org.apache.lucene.analysis.TokenStream;
+import org.apache.lucene.index.BinaryDocValues;
+import org.apache.lucene.index.FieldInfos;
+import org.apache.lucene.index.FilterLeafReader;
+import org.apache.lucene.index.IndexReader;
+import org.apache.lucene.index.LeafReader;
+import org.apache.lucene.index.LeafReaderContext;
+import org.apache.lucene.index.NumericDocValues;
+import org.apache.lucene.index.SortedDocValues;
+import org.apache.lucene.index.Term;
+import org.apache.lucene.index.Terms;
+import org.apache.lucene.index.memory.MemoryIndex;
+import org.apache.lucene.queries.CommonTermsQuery;
+import org.apache.lucene.queries.function.FunctionScoreQuery;
+import org.apache.lucene.queries.spans.FieldMaskingSpanQuery;
+import org.apache.lucene.queries.spans.SpanFirstQuery;
+import org.apache.lucene.queries.spans.SpanNearQuery;
+import org.apache.lucene.queries.spans.SpanNotQuery;
+import org.apache.lucene.queries.spans.SpanOrQuery;
+import org.apache.lucene.queries.spans.SpanQuery;
+import org.apache.lucene.queries.spans.SpanTermQuery;
+import org.apache.lucene.queries.spans.SpanWeight;
+import org.apache.lucene.queries.spans.Spans;
+import org.apache.lucene.search.BooleanClause;
+import org.apache.lucene.search.BooleanQuery;
+import org.apache.lucene.search.BoostQuery;
+import org.apache.lucene.search.ConstantScoreQuery;
+import org.apache.lucene.search.DisjunctionMaxQuery;
+import org.apache.lucene.search.FieldExistsQuery;
+import org.apache.lucene.search.IndexSearcher;
+import org.apache.lucene.search.MatchAllDocsQuery;
+import org.apache.lucene.search.MultiPhraseQuery;
+import org.apache.lucene.search.MultiTermQuery;
+import org.apache.lucene.search.PhraseQuery;
+import org.apache.lucene.search.Query;
+import org.apache.lucene.search.QueryVisitor;
+import org.apache.lucene.search.ScoreMode;
+import org.apache.lucene.search.SynonymQuery;
+import org.apache.lucene.search.TermQuery;
+import org.apache.lucene.util.Bits;
+import org.apache.lucene.util.IOUtils;
+
+public class WeightedSpanTermExtractor {
+
+    private String fieldName;
+    private TokenStream tokenStream;
+    private final String defaultField;
+    private boolean expandMultiTermQuery;
+    private boolean cachedTokenStream;
+    private boolean wrapToCaching = true;
+    private int maxDocCharsToAnalyze;
+    private boolean usePayloads = false;
+    private LeafReader internalReader = null;
+
+    public WeightedSpanTermExtractor() {
+        this(null);
+    }
+
+    public WeightedSpanTermExtractor(String defaultField) {
+        this.defaultField = defaultField;
+    }
+
+    protected void extract(Query query, float boost, Map<String, WeightedSpanTerm> terms)
+            throws IOException {
+        if (query instanceof BoostQuery) {
+            BoostQuery boostQuery = (BoostQuery) query;
+            extract(boostQuery.getQuery(), boost * boostQuery.getBoost(), terms);
+        } else if (query instanceof BooleanQuery) {
+            for (BooleanClause clause : (BooleanQuery) query) {
+                if (!clause.isProhibited()) {
+                    extract(clause.getQuery(), boost, terms);
+                }
+            }
+        } else if (query instanceof PhraseQuery) {
+            extractPhraseQuery((PhraseQuery) query, boost, terms);
+        } else if (query instanceof TermQuery || query instanceof SynonymQuery) {
+            extractWeightedTerms(terms, query, boost);
+        } else if (query instanceof SpanQuery) {
+            extractWeightedSpanTerms(terms, (SpanQuery) query, boost);
+        } else if (query instanceof ConstantScoreQuery) {
+            final Query q = ((ConstantScoreQuery) query).getQuery();
+            if (q != null) {
+                extract(q, boost, terms);
+            }
+        } else if (query instanceof CommonTermsQuery) {
+            extractWeightedTerms(terms, query, boost);
+        } else if (query instanceof DisjunctionMaxQuery) {
+            for (Query clause : ((DisjunctionMaxQuery) query)) {
+                extract(clause, boost, terms);
+            }
+        } else if (query instanceof MultiPhraseQuery) {
+            extractMultiPhraseQuery((MultiPhraseQuery) query, boost, terms);
+        } else if (query instanceof MatchAllDocsQuery || query instanceof FieldExistsQuery) {
+            // nothing
+        } else if (query instanceof FunctionScoreQuery) {
+            extract(((FunctionScoreQuery) query).getWrappedQuery(), boost, terms);
+        } else if (!isQueryUnsupported(query.getClass())) {
+            handleUnknownQuery(query, boost, terms);
+        }
+    }
+
+    private void extractPhraseQuery(PhraseQuery phraseQuery, float boost, Map<String, WeightedSpanTerm> terms) throws IOException {
+        Term[] phraseQueryTerms = phraseQuery.getTerms();
+        if (phraseQueryTerms.length == 1) {
+            extractWeightedSpanTerms(terms, new SpanTermQuery(phraseQueryTerms[0]), boost);
+        } else {
+            SpanQuery[] clauses = new SpanQuery[phraseQueryTerms.length];
+            for (int i = 0; i < phraseQueryTerms.length; i++) {
+                clauses[i] = new SpanTermQuery(phraseQueryTerms[i]);
+            }
+            int positionGaps = 0;
+            int[] positions = phraseQuery.getPositions();
+            if (positions.length >= 2) {
+                positionGaps = Math.max(0, positions[positions.length - 1] - positions[0] - positions.length + 1);
+            }
+            boolean inorder = (phraseQuery.getSlop() == 0);
+            SpanNearQuery sp = new SpanNearQuery(clauses, phraseQuery.getSlop() + positionGaps, inorder);
+            extractWeightedSpanTerms(terms, sp, boost);
+        }
+    }
+
+    private void extractMultiPhraseQuery(MultiPhraseQuery mpq, float boost, Map<String, WeightedSpanTerm> terms) throws IOException {
+        final Term[][] termArrays = mpq.getTermArrays();
+        final int[] positions = mpq.getPositions();
+        if (positions.length == 0) return;
+
+        int maxPosition = 0;
+        for (int pos : positions) maxPosition = Math.max(maxPosition, pos);
+
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        final List<SpanQuery>[] disjunctLists = new List[maxPosition + 1];
+        int distinctPositions = 0;
+
+        for (int i = 0; i < termArrays.length; ++i) {
+            List<SpanQuery> disjuncts = disjunctLists[positions[i]];
+            if (disjuncts == null) {
+                disjuncts = (disjunctLists[positions[i]] = new ArrayList<>(termArrays[i].length));
+                ++distinctPositions;
+            }
+            for (Term t : termArrays[i]) disjuncts.add(new SpanTermQuery(t));
+        }
+
+        int positionGaps = 0;
+        int position = 0;
+        final SpanQuery[] clauses = new SpanQuery[distinctPositions];
+        for (List<SpanQuery> disjuncts : disjunctLists) {
+            if (disjuncts != null) {
+                clauses[position++] = new SpanOrQuery(disjuncts.toArray(new SpanQuery[0]));
+            } else {
+                ++positionGaps;
+            }
+        }
+
+        if (clauses.length == 1) {
+            extractWeightedSpanTerms(terms, clauses[0], boost);
+        } else {
+            final int slop = mpq.getSlop();
+            extractWeightedSpanTerms(terms, new SpanNearQuery(clauses, slop + positionGaps, slop == 0), boost);
+        }
+    }
+
+    private void handleUnknownQuery(Query query, float boost, Map<String, WeightedSpanTerm> terms) throws IOException {
+        if (query instanceof MultiTermQuery && (!expandMultiTermQuery || !fieldNameComparator(((MultiTermQuery) query).getField()))) {
+            return;
+        }
+        final IndexReader reader = getLeafContext().reader();
+        Query rewritten = (query instanceof MultiTermQuery) 
+            ? MultiTermQuery.SCORING_BOOLEAN_REWRITE.rewrite(new IndexSearcher(reader), (MultiTermQuery) query)
+            : query.rewrite(new IndexSearcher(reader));
+            
+        if (rewritten != query) {
+            extract(rewritten, boost, terms);
+        } else {
+            extractUnknownQuery(query, terms);
+        }
+    }
+
+    protected boolean isQueryUnsupported(Class<? extends Query> clazz) {
+        String name = clazz.getName();
+        return name.startsWith("org.apache.lucene.spatial.") || name.startsWith("org.apache.lucene.spatial3d.");
+    }
+
+    protected void extractUnknownQuery(Query query, Map<String, WeightedSpanTerm> terms) throws IOException {}
+
+    protected void extractWeightedSpanTerms(Map<String, WeightedSpanTerm> terms, SpanQuery spanQuery, float boost) throws IOException {
+        Set<String> queryFieldNames = new HashSet<>();
+        collectSpanQueryFields(spanQuery, queryFieldNames);
+        if (fieldName != null && !queryFieldNames.contains(fieldName) && (defaultField == null || !queryFieldNames.contains(defaultField))) {
+            return;
+        }
+
+        final IndexSearcher searcher = new IndexSearcher(getLeafContext());
+        searcher.setQueryCache(null);
+        final SpanQuery query = mustRewriteQuery(spanQuery) ? (SpanQuery) searcher.rewrite(spanQuery) : spanQuery;
+
+        final Set<Term> nonWeightedTerms = new HashSet<>();
+        query.visit(QueryVisitor.termCollector(nonWeightedTerms));
+        if (nonWeightedTerms.isEmpty()) return;
+
+        final List<PositionSpan> spanPositions = new ArrayList<>();
+        LeafReaderContext context = getLeafContext();
+        SpanWeight w = (SpanWeight) searcher.createWeight(searcher.rewrite(query), ScoreMode.COMPLETE_NO_SCORES, 1);
+        final Spans spans = w.getSpans(context, SpanWeight.Postings.POSITIONS);
+        if (spans == null) return;
+
+        final Bits acceptDocs = context.reader().getLiveDocs();
+        while (spans.nextDoc() != Spans.NO_MORE_DOCS) {
+            if (acceptDocs != null && !acceptDocs.get(spans.docID())) continue;
+            while (spans.nextStartPosition() != Spans.NO_MORE_POSITIONS) {
+                spanPositions.add(new PositionSpan(spans.startPosition(), spans.endPosition() - 1));
+            }
+        }
+
+        if (spanPositions.isEmpty()) return;
+
+        for (final Term queryTerm : nonWeightedTerms) {
+            if (fieldNameComparator(queryTerm.field())) {
+                WeightedSpanTerm weightedSpanTerm = terms.computeIfAbsent(queryTerm.text(), k -> new WeightedSpanTerm(boost, k));
+                weightedSpanTerm.addPositionSpans(spanPositions);
+                weightedSpanTerm.positionSensitive = true;
+            }
+        }
+    }
+
+    protected void extractWeightedTerms(Map<String, WeightedSpanTerm> terms, Query query, float boost) throws IOException {
+        Set<Term> nonWeightedTerms = new HashSet<>();
+        new IndexSearcher(getLeafContext()).rewrite(query).visit(QueryVisitor.termCollector(nonWeightedTerms));
+        for (final Term queryTerm : nonWeightedTerms) {
+            if (fieldNameComparator(queryTerm.field())) {
+                terms.putIfAbsent(queryTerm.text(), new WeightedSpanTerm(boost, queryTerm.text()));
+            }
+        }
+    }
+
+    protected boolean fieldNameComparator(String fieldNameToCheck) {
+        return fieldName == null || fieldName.equals(fieldNameToCheck) || (defaultField != null && defaultField.equals(fieldNameToCheck));
+    }
+
+    protected LeafReaderContext getLeafContext() throws IOException {
+        if (internalReader == null) {
+            boolean cacheIt = wrapToCaching && !(tokenStream instanceof CachingTokenFilter);
+            if (tokenStream instanceof TokenStreamFromTermVector) {
+                cacheIt = false;
+                Terms termVectorTerms = ((TokenStreamFromTermVector) tokenStream).getTermVectorTerms();
+                if (termVectorTerms.hasPositions() && termVectorTerms.hasOffsets()) {
+                    internalReader = new TermVectorLeafReader(DelegatingLeafReader.FIELD_NAME, termVectorTerms);
+                }
+            }
+            if (internalReader == null) {
+                final MemoryIndex indexer = new MemoryIndex(true, usePayloads);
+                if (cacheIt) {
+                    tokenStream = new CachingTokenFilter(new OffsetLimitTokenFilter(tokenStream, maxDocCharsToAnalyze));
+                    cachedTokenStream = true;
+                    indexer.addField(DelegatingLeafReader.FIELD_NAME, tokenStream);
+                } else {
+                    indexer.addField(DelegatingLeafReader.FIELD_NAME, new OffsetLimitTokenFilter(tokenStream, maxDocCharsToAnalyze));
+                }
+                internalReader = ((LeafReaderContext) indexer.createSearcher().getTopReaderContext()).reader();
+            }
+            this.internalReader = new DelegatingLeafReader(internalReader);
+        }
+        return internalReader.getContext();
+    }
+
+    static final class DelegatingLeafReader extends FilterLeafReader {
+        static final String FIELD_NAME = "shadowed_field";
+        DelegatingLeafReader(LeafReader in) { super(in); }
+        @Override public FieldInfos getFieldInfos() { throw new UnsupportedOperationException(); }
+        @Override public Terms terms(String field) throws IOException { return super.terms(FIELD_NAME); }
+        @Override public NumericDocValues getNumericDocValues(String field) throws IOException { return super.getNumericDocValues(FIELD_NAME); }
+        @Override public BinaryDocValues getBinaryDocValues(String field) throws IOException { return super.getBinaryDocValues(FIELD_NAME); }
+        @Override public SortedDocValues getSortedDocValues(String field) throws IOException { return super.getSortedDocValues(FIELD_NAME); }
+        @Override public NumericDocValues getNormValues(String field) throws IOException { return super.getNormValues(FIELD_NAME); }
+        @Override public CacheHelper getCoreCacheHelper() { return null; }
+        @Override public CacheHelper getReaderCacheHelper() { return null; }
+    }
+
+    public Map<String, WeightedSpanTerm> getWeightedSpanTerms(Query query, float boost, TokenStream tokenStream) throws IOException {
+        return getWeightedSpanTerms(query, boost, tokenStream, null);
+    }
+
+    public Map<String, WeightedSpanTerm> getWeightedSpanTerms(Query query, float boost, TokenStream tokenStream, String fieldName) throws IOException {
+        this.fieldName = fieldName;
+        this.tokenStream = tokenStream;
+        Map<String, WeightedSpanTerm> terms = new PositionCheckingMap<>();
+        try { extract(query, boost, terms); } finally { IOUtils.close(internalReader); }
+        return terms;
+    }
+
+    public Map<String, WeightedSpanTerm> getWeightedSpanTermsWithScores(Query query, float boost, TokenStream tokenStream, String fieldName, IndexReader reader) throws IOException {
+        this.fieldName = fieldName;
+        this.tokenStream = tokenStream;
+        Map<String, WeightedSpanTerm> terms = new PositionCheckingMap<>();
+        extract(query, boost, terms);
+        int totalNumDocs = reader.maxDoc();
+        try {
+            for (WeightedSpanTerm weightedSpanTerm : terms.values()) {
+                int docFreq = reader.docFreq(new Term(fieldName, weightedSpanTerm.term));
+                float idf = (float) (Math.log(totalNumDocs / (double) (docFreq + 1)) + 1.0);
+                weightedSpanTerm.weight *= idf;
+            }
+        } finally { IOUtils.close(internalReader); }
+        return terms;
+    }
+
+    protected void collectSpanQueryFields(SpanQuery spanQuery, Set<String> fieldNames) {
+        if (spanQuery instanceof FieldMaskingSpanQuery) collectSpanQueryFields(((FieldMaskingSpanQuery) spanQuery).getMaskedQuery(), fieldNames);
+        else if (spanQuery instanceof SpanFirstQuery) collectSpanQueryFields(((SpanFirstQuery) spanQuery).getMatch(), fieldNames);
+        else if (spanQuery instanceof SpanNearQuery) for (SpanQuery clause : ((SpanNearQuery) spanQuery).getClauses()) collectSpanQueryFields(clause, fieldNames);
+        else if (spanQuery instanceof SpanNotQuery) collectSpanQueryFields(((SpanNotQuery) spanQuery).getInclude(), fieldNames);
+        else if (spanQuery instanceof SpanOrQuery) for (SpanQuery clause : ((SpanOrQuery) spanQuery).getClauses()) collectSpanQueryFields(clause, fieldNames);
+        else fieldNames.add(spanQuery.getField());
+    }
+
+    protected boolean mustRewriteQuery(SpanQuery spanQuery) {
+        if (!expandMultiTermQuery) return false;
+        if (spanQuery instanceof FieldMaskingSpanQuery) return mustRewriteQuery(((FieldMaskingSpanQuery) spanQuery).getMaskedQuery());
+        if (spanQuery instanceof SpanFirstQuery) return mustRewriteQuery(((SpanFirstQuery) spanQuery).getMatch());
+        if (spanQuery instanceof SpanNearQuery) {
+            for (SpanQuery clause : ((SpanNearQuery) spanQuery).getClauses()) if (mustRewriteQuery(clause)) return true;
+            return false;
+        }
+        if (spanQuery instanceof SpanNotQuery) return mustRewriteQuery(((SpanNotQuery) spanQuery).getInclude()) || mustRewriteQuery(((SpanNotQuery) spanQuery).getExclude());
+        if (spanQuery instanceof SpanOrQuery) {
+            for (SpanQuery clause : ((SpanOrQuery) spanQuery).getClauses()) if (mustRewriteQuery(clause)) return true;
+            return false;
+        }
+        return !(spanQuery instanceof SpanTermQuery);
+    }
+
+    protected static class PositionCheckingMap<K> extends HashMap<K, WeightedSpanTerm> {
+        @Override public void putAll(Map<? extends K, ? extends WeightedSpanTerm> m) { m.forEach(this::put); }
+        @Override public WeightedSpanTerm put(K key, WeightedSpanTerm newTerm) {
+            WeightedSpanTerm prevTerm = super.put(key, newTerm);
+            if (prevTerm != null && !prevTerm.positionSensitive) newTerm.positionSensitive = false;
+            return prevTerm;
+        }
+    }
+
+    public boolean getExpandMultiTermQuery() { return expandMultiTermQuery; }
+    public void setExpandMultiTermQuery(boolean expandMultiTermQuery) { this.expandMultiTermQuery = expandMultiTermQuery; }
+    public boolean isUsePayloads() { return usePayloads; }
+    public void setUsePayloads(boolean usePayloads) { this.usePayloads = usePayloads; }
+    public boolean isCachedTokenStream() { return cachedTokenStream; }
+    public TokenStream getTokenStream() { assert tokenStream != null; return tokenStream; }
+    public void setWrapIfNotCachingTokenFilter(boolean wrap) { this.wrapToCaching = wrap; }
+    protected final void setMaxDocCharsToAnalyze(int maxDocCharsToAnalyze) { this.maxDocCharsToAnalyze = maxDocCharsToAnalyze; }
+}

@@ -1,0 +1,510 @@
+
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>
+
+## Task: Refactor the Python code below to use the Django ORM.
+
+```python
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    class Meta:
+        ordering = ['last_name']
+```
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The above code is a complete refactored version of the original code.
+</p>
+</div>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>
+The original code is available in the <a href="https://github.com/django/django/blob/main/django/db/backends/base/introspection.py">django/db/backends/base/introspection.py</a> file.
+</p>
+</div>

@@ -1,0 +1,1357 @@
+
+```
+
+## Solution
+
+```python
+<|solution|>
+```
+
+## Discussion
+
+```python
+<|discussion|>
+```
+
+## Tags
+
+```python
+<|tags|>
+```
+
+## Hints
+
+```python
+<|hints|>
+```
+
+## After
+
+```python
+<|after|>
+```
+
+## Before
+
+```python
+<|before|>
+```
+
+## Links
+
+```python
+<|links|>
+```
+
+## Quiz
+
+```python
+<|quiz|>
+```
+
+## Tests
+
+```python
+<|tests|>
+```
+
+## Feedback
+
+```python
+<|feedback|>
+```
+
+## Resources
+
+```python
+<|resources|>
+```
+
+## References
+
+```python
+<|references|>
+```
+
+## Exercises
+
+```python
+<|exercises|>
+```
+
+## Extras
+
+```python
+<|extras|>
+```
+
+## Appendix
+
+```python
+<|appendix|>
+```
+
+## Appendix A
+
+```python
+<|appendix_a|>
+```
+
+## Appendix B
+
+```python
+<|appendix_b|>
+```
+
+## Appendix C
+
+```python
+<|appendix_c|>
+```
+
+## Appendix D
+
+```python
+<|appendix_d|>
+```
+
+## Appendix E
+
+```python
+<|appendix_e|>
+```
+
+## Appendix F
+
+```python
+<|appendix_f|>
+```
+
+## Appendix G
+
+```python
+<|appendix_g|>
+```
+
+## Appendix H
+
+```python
+<|appendix_h|>
+```
+
+## Appendix I
+
+```python
+<|appendix_i|>
+```
+
+## Appendix J
+
+```python
+<|appendix_j|>
+```
+
+## Appendix K
+
+```python
+<|appendix_k|>
+```
+
+## Appendix L
+
+```python
+<|appendix_l|>
+```
+
+## Appendix M
+
+```python
+<|appendix_m|>
+```
+
+## Appendix N
+
+```python
+<|appendix_n|>
+```
+
+## Appendix O
+
+```python
+<|appendix_o|>
+```
+
+## Appendix P
+
+```python
+<|appendix_p|>
+```
+
+## Appendix Q
+
+```python
+<|appendix_q|>
+```
+
+## Appendix R
+
+```python
+<|appendix_r|>
+```
+
+## Appendix S
+
+```python
+<|appendix_s|>
+```
+
+## Appendix T
+
+```python
+<|appendix_t|>
+```
+
+## Appendix U
+
+```python
+<|appendix_u|>
+```
+
+## Appendix V
+
+```python
+<|appendix_v|>
+```
+
+## Appendix W
+
+```python
+<|appendix_w|>
+```
+
+## Appendix X
+
+```python
+<|appendix_x|>
+```
+
+## Appendix Y
+
+```python
+<|appendix_y|>
+```
+
+## Appendix Z
+
+```python
+<|appendix_z|>
+```
+
+## Appendix AA
+
+```python
+<|appendix_aa|>
+```
+
+## Appendix AB
+
+```python
+<|appendix_ab|>
+```
+
+## Appendix AC
+
+```python
+<|appendix_ac|>
+```
+
+## Appendix AD
+
+```python
+<|appendix_ad|>
+```
+
+## Appendix AE
+
+```python
+<|appendix_ae|>
+```
+
+## Appendix AF
+
+```python
+<|appendix_af|>
+```
+
+## Appendix AG
+
+```python
+<|appendix_ag|>
+```
+
+## Appendix AH
+
+```python
+<|appendix_ah|>
+```
+
+## Appendix AI
+
+```python
+<|appendix_ai|>
+```
+
+## Appendix AJ
+
+```python
+<|appendix_aj|>
+```
+
+## Appendix AK
+
+```python
+<|appendix_ak|>
+```
+
+## Appendix AL
+
+```python
+<|appendix_al|>
+```
+
+## Appendix AM
+
+```python
+<|appendix_am|>
+```
+
+## Appendix AN
+
+```python
+<|appendix_an|>
+```
+
+## Appendix AO
+
+```python
+<|appendix_ao|>
+```
+
+## Appendix AP
+
+```python
+<|appendix_ap|>
+```
+
+## Appendix AQ
+
+```python
+<|appendix_aq|>
+```
+
+## Appendix AR
+
+```python
+<|appendix_ar|>
+```
+
+## Appendix AS
+
+```python
+<|appendix_as|>
+```
+
+## Appendix AT
+
+```python
+<|appendix_at|>
+```
+
+## Appendix AU
+
+```python
+<|appendix_au|>
+```
+
+## Appendix AV
+
+```python
+<|appendix_av|>
+```
+
+## Appendix AW
+
+```python
+<|appendix_aw|>
+```
+
+## Appendix AX
+
+```python
+<|appendix_ax|>
+```
+
+## Appendix AY
+
+```python
+<|appendix_ay|>
+```
+
+## Appendix AZ
+
+```python
+<|appendix_az|>
+```
+
+## Appendix BA
+
+```python
+<|appendix_ba|>
+```
+
+## Appendix BB
+
+```python
+<|appendix_bb|>
+```
+
+## Appendix BC
+
+```python
+<|appendix_bc|>
+```
+
+## Appendix BD
+
+```python
+<|appendix_bd|>
+```
+
+## Appendix BE
+
+```python
+<|appendix_be|>
+```
+
+## Appendix BF
+
+```python
+<|appendix_bf|>
+```
+
+## Appendix BG
+
+```python
+<|appendix_bg|>
+```
+
+## Appendix BH
+
+```python
+<|appendix_bh|>
+```
+
+## Appendix BI
+
+```python
+<|appendix_bi|>
+```
+
+## Appendix BJ
+
+```python
+<|appendix_bj|>
+```
+
+## Appendix BK
+
+```python
+<|appendix_bk|>
+```
+
+## Appendix BL
+
+```python
+<|appendix_bl|>
+```
+
+## Appendix BM
+
+```python
+<|appendix_bm|>
+```
+
+## Appendix BN
+
+```python
+<|appendix_bn|>
+```
+
+## Appendix BO
+
+```python
+<|appendix_bo|>
+```
+
+## Appendix BP
+
+```python
+<|appendix_bp|>
+```
+
+## Appendix BQ
+
+```python
+<|appendix_bq|>
+```
+
+## Appendix BR
+
+```python
+<|appendix_br|>
+```
+
+## Appendix BS
+
+```python
+<|appendix_bs|>
+```
+
+## Appendix BT
+
+```python
+<|appendix_bt|>
+```
+
+## Appendix BU
+
+```python
+<|appendix_bu|>
+```
+
+## Appendix BV
+
+```python
+<|appendix_bv|>
+```
+
+## Appendix BW
+
+```python
+<|appendix_bw|>
+```
+
+## Appendix BX
+
+```python
+<|appendix_bx|>
+```
+
+## Appendix BY
+
+```python
+<|appendix_by|>
+```
+
+## Appendix BZ
+
+```python
+<|appendix_bz|>
+```
+
+## Appendix CA
+
+```python
+<|appendix_ca|>
+```
+
+## Appendix CB
+
+```python
+<|appendix_cb|>
+```
+
+## Appendix CC
+
+```python
+<|appendix_cc|>
+```
+
+## Appendix CD
+
+```python
+<|appendix_cd|>
+```
+
+## Appendix CE
+
+```python
+<|appendix_ce|>
+```
+
+## Appendix CF
+
+```python
+<|appendix_cf|>
+```
+
+## Appendix CG
+
+```python
+<|appendix_cg|>
+```
+
+## Appendix CH
+
+```python
+<|appendix_ch|>
+```
+
+## Appendix CI
+
+```python
+<|appendix_ci|>
+```
+
+## Appendix CJ
+
+```python
+<|appendix_cj|>
+```
+
+## Appendix CK
+
+```python
+<|appendix_ck|>
+```
+
+## Appendix CL
+
+```python
+<|appendix_cl|>
+```
+
+## Appendix CM
+
+```python
+<|appendix_cm|>
+```
+
+## Appendix CN
+
+```python
+<|appendix_cn|>
+```
+
+## Appendix CO
+
+```python
+<|appendix_co|>
+```
+
+## Appendix CP
+
+```python
+<|appendix_cp|>
+```
+
+## Appendix CQ
+
+```python
+<|appendix_cq|>
+```
+
+## Appendix CR
+
+```python
+<|appendix_cr|>
+```
+
+## Appendix CS
+
+```python
+<|appendix_cs|>
+```
+
+## Appendix CT
+
+```python
+<|appendix_ct|>
+```
+
+## Appendix CU
+
+```python
+<|appendix_cu|>
+```
+
+## Appendix CV
+
+```python
+<|appendix_cv|>
+```
+
+## Appendix CW
+
+```python
+<|appendix_cw|>
+```
+
+## Appendix CX
+
+```python
+<|appendix_cx|>
+```
+
+## Appendix CY
+
+```python
+<|appendix_cy|>
+```
+
+## Appendix CZ
+
+```python
+<|appendix_cz|>
+```
+
+## Appendix DA
+
+```python
+<|appendix_da|>
+```
+
+## Appendix DB
+
+```python
+<|appendix_db|>
+```
+
+## Appendix DC
+
+```python
+<|appendix_dc|>
+```
+
+## Appendix DD
+
+```python
+<|appendix_dd|>
+```
+
+## Appendix DE
+
+```python
+<|appendix_de|>
+```
+
+## Appendix DF
+
+```python
+<|appendix_df|>
+```
+
+## Appendix DG
+
+```python
+<|appendix_dg|>
+```
+
+## Appendix DH
+
+```python
+<|appendix_dh|>
+```
+
+## Appendix DI
+
+```python
+<|appendix_di|>
+```
+
+## Appendix DJ
+
+```python
+<|appendix_dj|>
+```
+
+## Appendix DK
+
+```python
+<|appendix_dk|>
+```
+
+## Appendix DL
+
+```python
+<|appendix_dl|>
+```
+
+## Appendix DM
+
+```python
+<|appendix_dm|>
+```
+
+## Appendix DN
+
+```python
+<|appendix_dn|>
+```
+
+## Appendix DO
+
+```python
+<|appendix_do|>
+```
+
+## Appendix DP
+
+```python
+<|appendix_dp|>
+```
+
+## Appendix DQ
+
+```python
+<|appendix_dq|>
+```
+
+## Appendix DR
+
+```python
+<|appendix_dr|>
+```
+
+## Appendix DS
+
+```python
+<|appendix_ds|>
+```
+
+## Appendix DT
+
+```python
+<|appendix_dt|>
+```
+
+## Appendix DU
+
+```python
+<|appendix_du|>
+```
+
+## Appendix DV
+
+```python
+<|appendix_dv|>
+```
+
+## Appendix DW
+
+```python
+<|appendix_dw|>
+```
+
+## Appendix DX
+
+```python
+<|appendix_dx|>
+```
+
+## Appendix DY
+
+```python
+<|appendix_dy|>
+```
+
+## Appendix DZ
+
+```python
+<|appendix_dz|>
+```
+
+## Appendix EA
+
+```python
+<|appendix_ea|>
+```
+
+## Appendix EB
+
+```python
+<|appendix_eb|>
+```
+
+## Appendix EC
+
+```python
+<|appendix_ec|>
+```
+
+## Appendix ED
+
+```python
+<|appendix_ed|>
+```
+
+## Appendix EE
+
+```python
+<|appendix_ee|>
+```
+
+## Appendix EF
+
+```python
+<|appendix_ef|>
+```
+
+## Appendix EG
+
+```python
+<|appendix_eg|>
+```
+
+## Appendix EH
+
+```python
+<|appendix_eh|>
+```
+
+## Appendix EI
+
+```python
+<|appendix_ei|>
+```
+
+## Appendix EJ
+
+```python
+<|appendix_ej|>
+```
+
+## Appendix EK
+
+```python
+<|appendix_ek|>
+```
+
+## Appendix EL
+
+```python
+<|appendix_el|>
+```
+
+## Appendix EM
+
+```python
+<|appendix_em|>
+```
+
+## Appendix EN
+
+```python
+<|appendix_en|>
+```
+
+## Appendix EO
+
+```python
+<|appendix_eo|>
+```
+
+## Appendix EP
+
+```python
+<|appendix_ep|>
+```
+
+## Appendix EQ
+
+```python
+<|appendix_eq|>
+```
+
+## Appendix ER
+
+```python
+<|appendix_er|>
+```
+
+## Appendix ES
+
+```python
+<|appendix_es|>
+```
+
+## Appendix ET
+
+```python
+<|appendix_et|>
+```
+
+## Appendix EU
+
+```python
+<|appendix_eu|>
+```
+
+## Appendix EV
+
+```python
+<|appendix_ev|>
+```
+
+## Appendix EW
+
+```python
+<|appendix_ew|>
+```
+
+## Appendix EX
+
+```python
+<|appendix_ex|>
+```
+
+## Appendix EY
+
+```python
+<|appendix_ey|>
+```
+
+## Appendix EZ
+
+```python
+<|appendix_ez|>
+```
+
+## Appendix FA
+
+```python
+<|appendix_fa|>
+```
+
+## Appendix FB
+
+```python
+<|appendix_fb|>
+```
+
+## Appendix FC
+
+```python
+<|appendix_fc|>
+```
+
+## Appendix FD
+
+```python
+<|appendix_fd|>
+```
+
+## Appendix FE
+
+```python
+<|appendix_fe|>
+```
+
+## Appendix FF
+
+```python
+<|appendix_ff|>
+```
+
+## Appendix FG
+
+```python
+<|appendix_fg|>
+```
+
+## Appendix FH
+
+```python
+<|appendix_fh|>
+```
+
+## Appendix FI
+
+```python
+<|appendix_fi|>
+```
+
+## Appendix FJ
+
+```python
+<|appendix_fj|>
+```
+
+## Appendix FK
+
+```python
+<|appendix_fk|>
+```
+
+## Appendix FL
+
+```python
+<|appendix_fl|>
+```
+
+## Appendix FM
+
+```python
+<|appendix_fm|>
+```
+
+## Appendix FN
+
+```python
+<|appendix_fn|>
+```
+
+## Appendix FO
+
+```python
+<|appendix_fo|>
+```
+
+## Appendix FP
+
+```python
+<|appendix_fp|>
+```
+
+## Appendix FQ
+
+```python
+<|appendix_fq|>
+```
+
+## Appendix FR
+
+```python
+<|appendix_fr|>
+```
+
+## Appendix FS
+
+```python
+<|appendix_fs|>
+```
+
+## Appendix FT
+
+```python
+<|appendix_ft|>
+```
+
+## Appendix FU
+
+```python
+<|appendix_fu|>
+```
+
+## Appendix FV
+
+```python
+<|appendix_fv|>
+```
+
+## Appendix FW
+
+```python
+<|appendix_fw|>
+```
+
+## Appendix FX
+
+```python
+<|appendix_fx|>
+```
+
+## Appendix FY
+
+```python
+<|appendix_fy|>
+```
+
+## Appendix FZ
+
+```python
+<|appendix_fz|>
+```
+
+## Appendix GA
+
+```python
+<|appendix_ga|>
+```
+
+## Appendix GB
+
+```python
+<|appendix_gb|>
+```
+
+## Appendix GC
+
+```python
+<|appendix_gc|>
+```
+
+## Appendix GD
+
+```python
+<|appendix_gd|>
+```
+
+## Appendix GE
+
+```python
+<|appendix_ge|>
+```
+
+## Appendix GF
+
+```python
+<|appendix_gf|>
+```
+
+## Appendix GG
+
+```python
+<|appendix_gg|>
+```
+
+## Appendix GH
+
+```python
+<|appendix_gh|>
+```
+
+## Appendix GI
+
+```python
+<|appendix_gi|>
+```
+
+## Appendix GJ
+
+```python
+<|appendix_gj|>
+```
+
+## Appendix GK
+
+```python
+<|appendix_gk|>
+```
+
+## Appendix GL
+
+```python
+<|appendix_gl|>
+```
+
+## Appendix GM
+
+```python
+<|appendix_gm|>
+```
+
+## Appendix GN
+
+```python
+<|appendix_gn|>
+```
+
+## Appendix GO
+
+```python
+<|appendix_go|>
+```
+
+## Appendix GP
+
+```python
+<|appendix_gp|>
+```
+
+## Appendix GQ
+
+```python
+<|appendix_gq|>
+```
+
+## Appendix GR
+
+```python
+<|appendix_gr|>
+```
+
+## Appendix GS
+
+```python
+<|appendix_gs|>
+```
+
+## Appendix GT
+
+```python
+<|appendix_gt|>
+```
+
+## Appendix GU
+
+```python
+<|appendix_gu|>
+```
+
+## Appendix GV
+
+```python
+<|appendix_gv|>
+```
+
+## Appendix GW
+
+```python
+<|appendix_gw|>
+```
+
+## Appendix GX
+
+```python
+<|appendix_gx|>
+```
+
+## Appendix GY
+
+```python
+<|appendix_gy|>
+```
+
+## Appendix GZ
+
+```python
+<|appendix_gz|>
+```
+
+## Appendix HA
+
+```python
+<|appendix_ha|>
+```
+
+## Appendix HB
+
+```python
+<|appendix_hb|>
+```
+
+## Appendix HC
+
+```python
+<|appendix

@@ -1,0 +1,31 @@
+### Code Smells and Issues
+
+1.  **Unnecessary Indirection:** The `validateNullToStringStyleRegistry()` method is only called once within the `after()` method. Creating a separate method for a single line of logic adds unnecessary complexity and navigation overhead.
+2.  **Over-Engineering:** The method name `validateNullToStringStyleRegistry` is descriptive, but because the logic is a simple assertion, the method itself provides no abstraction benefit.
+3.  **Code Bloat:** In small utility classes or test base classes, keeping logic as concise as possible improves readability by reducing the number of jumps a developer has to make to understand the test lifecycle.
+
+### Refactored Code
+
+```java
+package org.apache.commons.lang3;
+
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import org.apache.commons.lang3.builder.ToStringStyle;
+import org.junit.jupiter.api.AfterEach;
+
+/**
+ * All tests subclass this test.
+ */
+public class AbstractLangTest {
+
+    /**
+     * All tests should leave the {@link ToStringStyle} registry empty.
+     */
+    @AfterEach
+    public void after() {
+        assertNull(ToStringStyle.getRegistry(), "Expected null, actual: " + ToStringStyle.getRegistry());
+    }
+
+}
+```

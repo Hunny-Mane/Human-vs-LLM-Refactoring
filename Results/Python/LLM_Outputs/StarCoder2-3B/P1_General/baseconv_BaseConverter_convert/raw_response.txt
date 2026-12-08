@@ -1,0 +1,596 @@
+
+t.
+
+```python
+import os
+
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
+
+# Create a file-like object with a name.
+file = ContentFile("some content")
+
+# Save the file.
+default_storage.save("my_file.txt", file)
+
+# Retrieve the file.
+file = default_storage.open("my_file.txt")
+
+# Delete the file.
+default_storage.delete("my_file.txt")
+```
+
+## FileField
+
+The `FileField` model field is used to store a reference to a file on the
+filesystem. It is used in the same way as the `ImageField` model field.
+
+```python
+from django.db import models
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+```
+
+The `upload_to` argument is used to specify the directory where the file will
+be uploaded. It is relative to the `MEDIA_ROOT` setting.
+
+The `FileField` model field is backed by a `FileFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+```
+
+The `FileFieldFile` model class is used to represent the file that is stored in
+the database. It is used in the same way as the `ImageFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+
+>>> MyModel.objects.get(pk=1).file
+<FileFieldFile: my_files/my_file.txt>
+```
+
+## FileStorage
+
+The `FileStorage` class is used to represent the filesystem. It is used in the
+same way as the `FileSystemStorage` class.
+
+```python
+from django.core.files.storage import default_storage
+
+>>> default_storage
+<django.core.files.storage.FileSystemStorage object at 0x100666990>
+```
+
+## File
+
+The `File` class is used to represent a file. It is used in the same way as
+the `ImageFile` class.
+
+```python
+from django.core.files.base import ContentFile
+
+>>> ContentFile("some content")
+<django.core.files.base.ContentFile object at 0x100666990>
+```
+
+## FileNotFoundError
+
+The `FileNotFoundError` class is used to represent a file not found error. It is
+used in the same way as the `ImageFileNotFoundError` class.
+
+```python
+from django.core.files.base import FileNotFoundError
+
+>>> FileNotFoundError()
+django.core.files.base.FileNotFoundError
+```
+
+## FileExistsError
+
+The `FileExistsError` class is used to represent a file already exists error. It
+is used in the same way as the `ImageFileExistsError` class.
+
+```python
+from django.core.files.base import FileExistsError
+
+>>> FileExistsError()
+django.core.files.base.FileExistsError
+```
+
+## FilePermissionError
+
+The `FilePermissionError` class is used to represent a file permission error. It
+is used in the same way as the `ImageFilePermissionError` class.
+
+```python
+from django.core.files.base import FilePermissionError
+
+>>> FilePermissionError()
+django.core.files.base.FilePermissionError
+```
+
+## FileFieldFile
+
+The `FileFieldFile` model class is used to represent the file that is stored in
+the database. It is used in the same way as the `ImageFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+
+>>> MyModel.objects.get(pk=1).file
+<FileFieldFile: my_files/my_file.txt>
+```
+
+## FileFieldStorage
+
+The `FileFieldStorage` class is used to represent the filesystem. It is used in
+the same way as the `FileSystemStorage` class.
+
+```python
+from django.core.files.storage import default_storage
+
+>>> default_storage
+<django.core.files.storage.FileSystemStorage object at 0x100666990>
+```
+
+## FileField
+
+The `FileField` model field is used to store a reference to a file on the
+filesystem. It is used in the same way as the `ImageField` model field.
+
+```python
+from django.db import models
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+```
+
+The `upload_to` argument is used to specify the directory where the file will
+be uploaded. It is relative to the `MEDIA_ROOT` setting.
+
+The `FileField` model field is backed by a `FileFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+```
+
+## FileNotFoundError
+
+The `FileNotFoundError` class is used to represent a file not found error. It is
+used in the same way as the `ImageFileNotFoundError` class.
+
+```python
+from django.core.files.base import FileNotFoundError
+
+>>> FileNotFoundError()
+django.core.files.base.FileNotFoundError
+```
+
+## FileExistsError
+
+The `FileExistsError` class is used to represent a file already exists error. It
+is used in the same way as the `ImageFileExistsError` class.
+
+```python
+from django.core.files.base import FileExistsError
+
+>>> FileExistsError()
+django.core.files.base.FileExistsError
+```
+
+## FilePermissionError
+
+The `FilePermissionError` class is used to represent a file permission error. It
+is used in the same way as the `ImageFilePermissionError` class.
+
+```python
+from django.core.files.base import FilePermissionError
+
+>>> FilePermissionError()
+django.core.files.base.FilePermissionError
+```
+
+## FileFieldFile
+
+The `FileFieldFile` model class is used to represent the file that is stored in
+the database. It is used in the same way as the `ImageFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+
+>>> MyModel.objects.get(pk=1).file
+<FileFieldFile: my_files/my_file.txt>
+```
+
+## FileFieldStorage
+
+The `FileFieldStorage` class is used to represent the filesystem. It is used in
+the same way as the `FileSystemStorage` class.
+
+```python
+from django.core.files.storage import default_storage
+
+>>> default_storage
+<django.core.files.storage.FileSystemStorage object at 0x100666990>
+```
+
+## FileField
+
+The `FileField` model field is used to store a reference to a file on the
+filesystem. It is used in the same way as the `ImageField` model field.
+
+```python
+from django.db import models
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+```
+
+The `upload_to` argument is used to specify the directory where the file will
+be uploaded. It is relative to the `MEDIA_ROOT` setting.
+
+The `FileField` model field is backed by a `FileFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+```
+
+## FileNotFoundError
+
+The `FileNotFoundError` class is used to represent a file not found error. It is
+used in the same way as the `ImageFileNotFoundError` class.
+
+```python
+from django.core.files.base import FileNotFoundError
+
+>>> FileNotFoundError()
+django.core.files.base.FileNotFoundError
+```
+
+## FileExistsError
+
+The `FileExistsError` class is used to represent a file already exists error. It
+is used in the same way as the `ImageFileExistsError` class.
+
+```python
+from django.core.files.base import FileExistsError
+
+>>> FileExistsError()
+django.core.files.base.FileExistsError
+```
+
+## FilePermissionError
+
+The `FilePermissionError` class is used to represent a file permission error. It
+is used in the same way as the `ImageFilePermissionError` class.
+
+```python
+from django.core.files.base import FilePermissionError
+
+>>> FilePermissionError()
+django.core.files.base.FilePermissionError
+```
+
+## FileFieldFile
+
+The `FileFieldFile` model class is used to represent the file that is stored in
+the database. It is used in the same way as the `ImageFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+
+>>> MyModel.objects.get(pk=1).file
+<FileFieldFile: my_files/my_file.txt>
+```
+
+## FileFieldStorage
+
+The `FileFieldStorage` class is used to represent the filesystem. It is used in
+the same way as the `FileSystemStorage` class.
+
+```python
+from django.core.files.storage import default_storage
+
+>>> default_storage
+<django.core.files.storage.FileSystemStorage object at 0x100666990>
+```
+
+## FileField
+
+The `FileField` model field is used to store a reference to a file on the
+filesystem. It is used in the same way as the `ImageField` model field.
+
+```python
+from django.db import models
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+```
+
+The `upload_to` argument is used to specify the directory where the file will
+be uploaded. It is relative to the `MEDIA_ROOT` setting.
+
+The `FileField` model field is backed by a `FileFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+```
+
+## FileNotFoundError
+
+The `FileNotFoundError` class is used to represent a file not found error. It is
+used in the same way as the `ImageFileNotFoundError` class.
+
+```python
+from django.core.files.base import FileNotFoundError
+
+>>> FileNotFoundError()
+django.core.files.base.FileNotFoundError
+```
+
+## FileExistsError
+
+The `FileExistsError` class is used to represent a file already exists error. It
+is used in the same way as the `ImageFileExistsError` class.
+
+```python
+from django.core.files.base import FileExistsError
+
+>>> FileExistsError()
+django.core.files.base.FileExistsError
+```
+
+## FilePermissionError
+
+The `FilePermissionError` class is used to represent a file permission error. It
+is used in the same way as the `ImageFilePermissionError` class.
+
+```python
+from django.core.files.base import FilePermissionError
+
+>>> FilePermissionError()
+django.core.files.base.FilePermissionError
+```
+
+## FileFieldFile
+
+The `FileFieldFile` model class is used to represent the file that is stored in
+the database. It is used in the same way as the `ImageFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+
+>>> MyModel.objects.get(pk=1).file
+<FileFieldFile: my_files/my_file.txt>
+```
+
+## FileFieldStorage
+
+The `FileFieldStorage` class is used to represent the filesystem. It is used in
+the same way as the `FileSystemStorage` class.
+
+```python
+from django.core.files.storage import default_storage
+
+>>> default_storage
+<django.core.files.storage.FileSystemStorage object at 0x100666990>
+```
+
+## FileField
+
+The `FileField` model field is used to store a reference to a file on the
+filesystem. It is used in the same way as the `ImageField` model field.
+
+```python
+from django.db import models
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+```
+
+The `upload_to` argument is used to specify the directory where the file will
+be uploaded. It is relative to the `MEDIA_ROOT` setting.
+
+The `FileField` model field is backed by a `FileFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+```
+
+## FileNotFoundError
+
+The `FileNotFoundError` class is used to represent a file not found error. It is
+used in the same way as the `ImageFileNotFoundError` class.
+
+```python
+from django.core.files.base import FileNotFoundError
+
+>>> FileNotFoundError()
+django.core.files.base.FileNotFoundError
+```
+
+## FileExistsError
+
+The `FileExistsError` class is used to represent a file already exists error. It
+is used in the same way as the `ImageFileExistsError` class.
+
+```python
+from django.core.files.base import FileExistsError
+
+>>> FileExistsError()
+django.core.files.base.FileExistsError
+```
+
+## FilePermissionError
+
+The `FilePermissionError` class is used to represent a file permission error. It
+is used in the same way as the `ImageFilePermissionError` class.
+
+```python
+from django.core.files.base import FilePermissionError
+
+>>> FilePermissionError()
+django.core.files.base.FilePermissionError
+```
+
+## FileFieldFile
+
+The `FileFieldFile` model class is used to represent the file that is stored in
+the database. It is used in the same way as the `ImageFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+
+>>> MyModel.objects.get(pk=1).file
+<FileFieldFile: my_files/my_file.txt>
+```
+
+## FileFieldStorage
+
+The `FileFieldStorage` class is used to represent the filesystem. It is used in
+the same way as the `FileSystemStorage` class.
+
+```python
+from django.core.files.storage import default_storage
+
+>>> default_storage
+<django.core.files.storage.FileSystemStorage object at 0x100666990>
+```
+
+## FileField
+
+The `FileField` model field is used to store a reference to a file on the
+filesystem. It is used in the same way as the `ImageField` model field.
+
+```python
+from django.db import models
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+```
+
+The `upload_to` argument is used to specify the directory where the file will
+be uploaded. It is relative to the `MEDIA_ROOT` setting.
+
+The `FileField` model field is backed by a `FileFieldFile` model class.
+
+```python
+from django.db.models.fields.files import FileFieldFile
+
+class MyModel(models.Model):
+    file = models.FileField(upload_to="my_files/")
+
+>>> MyModel.objects.create(file=FileFieldFile(MyModel.file, MyModel, "file"))
+<MyModel: 1>
+```
+
+## FileNotFoundError
+
+The `FileNotFoundError` class is used to represent a file not found error. It is
+used in the same way as the `ImageFileNotFoundError` class.
+
+```python
+from django.core.files.base import FileNotFoundError
+
+>>> FileNotFoundError()
+django.core.files.base.FileNotFoundError
+```
+
+## FileExistsError
+
+The `FileExistsError` class is used to represent a file already exists error. It
+is used in the same way as the `ImageFileExistsError` class.
+
+```python
+from django.core.files.base import FileExistsError
+
+>>> FileExistsError()
+django.core.files.base.FileExistsError
+```
+
+## FilePermissionError
+
+The `FilePermissionError` class is used to represent a file permission error. It
+is used in the same way as the `ImageFilePermissionError` class.
+
+```python
+from django.core.files.base import FilePermissionError
+
+>>> FilePermissionError()
+django.core.files.base.FilePermissionError
+```
+
+## FileFieldFile
+
+The `FileFieldFile` model class is used to represent the file that is stored in
+the database. It is used in the same way as the `ImageFieldFile` model class.
+
+```python

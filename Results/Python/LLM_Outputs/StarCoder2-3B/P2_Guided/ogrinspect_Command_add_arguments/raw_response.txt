@@ -1,0 +1,567 @@
+
+---
+title: "How to Use the Django Admin"
+date: 2018-07-18
+---
+
+# How to Use the Django Admin
+
+## Overview
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+In this guide, we'll walk you through the basics of using the Django Admin.
+
+## Prerequisites
+
+Before starting this guide, make sure you have the following:
+
+- A working Django project.
+- A basic understanding of Django.
+- A basic understanding of HTML and CSS.
+- A basic understanding of Python.
+
+## How to Use the Django Admin
+
+The Django Admin is a web-based interface that allows you to create, update,
+and delete objects in your database. It is a great way to manage your project's
+data and to keep track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+
+### Navigate to the Django Admin URL
+
+To navigate to the Django Admin URL, you'll need to know the URL for your Django
+project. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Log in to the Django Admin
+
+To log in to the Django Admin, you'll need to know the username and password
+for the Django Admin. You can find these values in the `settings.py` file in
+your Django project.
+
+In the `settings.py` file, you'll see a line that looks like this:
+
+```python
+ADMINS = [
+    ('', ''),
+]
+```
+
+This line tells Django to use the username `admin` and the password ``
+for the Django Admin.
+
+### Navigate to the Django Admin Page
+
+To navigate to the Django Admin page, you'll need to know the URL for the page.
+You can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Make Changes to the Django Admin Page
+
+To make changes to the Django Admin page, you'll need to know the URL for the
+page. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Save Your Changes
+
+To save your changes, you'll need to know the URL for the page. You can find
+the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Repeat Steps 3-5 as Needed
+
+To repeat steps 3-5 as needed, you'll need to know the URL for the page. You
+can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+## Conclusion
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+---
+title: "How to Use the Django Admin"
+date: 2018-07-18
+---
+
+# How to Use the Django Admin
+
+## Overview
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+In this guide, we'll walk you through the basics of using the Django Admin.
+
+## Prerequisites
+
+Before starting this guide, make sure you have the following:
+
+- A working Django project.
+- A basic understanding of Django.
+- A basic understanding of HTML and CSS.
+- A basic understanding of Python.
+
+## How to Use the Django Admin
+
+The Django Admin is a web-based interface that allows you to create, update,
+and delete objects in your database. It is a great way to manage your project's
+data and to keep track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+
+### Navigate to the Django Admin URL
+
+To navigate to the Django Admin URL, you'll need to know the URL for your Django
+project. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Log in to the Django Admin
+
+To log in to the Django Admin, you'll need to know the username and password
+for the Django Admin. You can find these values in the `settings.py` file in
+your Django project.
+
+In the `settings.py` file, you'll see a line that looks like this:
+
+```python
+ADMINS = [
+    ('', ''),
+]
+```
+
+This line tells Django to use the username `admin` and the password ``
+for the Django Admin.
+
+### Navigate to the Django Admin Page
+
+To navigate to the Django Admin page, you'll need to know the URL for the page.
+You can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Make Changes to the Django Admin Page
+
+To make changes to the Django Admin page, you'll need to know the URL for the
+page. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Save Your Changes
+
+To save your changes, you'll need to know the URL for the page. You can find
+the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Repeat Steps 3-5 as Needed
+
+To repeat steps 3-5 as needed, you'll need to know the URL for the page. You
+can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+## Conclusion
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+---
+title: "How to Use the Django Admin"
+date: 2018-07-18
+---
+
+# How to Use the Django Admin
+
+## Overview
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+In this guide, we'll walk you through the basics of using the Django Admin.
+
+## Prerequisites
+
+Before starting this guide, make sure you have the following:
+
+- A working Django project.
+- A basic understanding of Django.
+- A basic understanding of HTML and CSS.
+- A basic understanding of Python.
+
+## How to Use the Django Admin
+
+The Django Admin is a web-based interface that allows you to create, update,
+and delete objects in your database. It is a great way to manage your project's
+data and to keep track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+
+### Navigate to the Django Admin URL
+
+To navigate to the Django Admin URL, you'll need to know the URL for your Django
+project. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Log in to the Django Admin
+
+To log in to the Django Admin, you'll need to know the username and password
+for the Django Admin. You can find these values in the `settings.py` file in
+your Django project.
+
+In the `settings.py` file, you'll see a line that looks like this:
+
+```python
+ADMINS = [
+    ('', ''),
+]
+```
+
+This line tells Django to use the username `admin` and the password ``
+for the Django Admin.
+
+### Navigate to the Django Admin Page
+
+To navigate to the Django Admin page, you'll need to know the URL for the page.
+You can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Make Changes to the Django Admin Page
+
+To make changes to the Django Admin page, you'll need to know the URL for the
+page. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Save Your Changes
+
+To save your changes, you'll need to know the URL for the page. You can find
+the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Repeat Steps 3-5 as Needed
+
+To repeat steps 3-5 as needed, you'll need to know the URL for the page. You
+can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+## Conclusion
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+---
+title: "How to Use the Django Admin"
+date: 2018-07-18
+---
+
+# How to Use the Django Admin
+
+## Overview
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+In this guide, we'll walk you through the basics of using the Django Admin.
+
+## Prerequisites
+
+Before starting this guide, make sure you have the following:
+
+- A working Django project.
+- A basic understanding of Django.
+- A basic understanding of HTML and CSS.
+- A basic understanding of Python.
+
+## How to Use the Django Admin
+
+The Django Admin is a web-based interface that allows you to create, update,
+and delete objects in your database. It is a great way to manage your project's
+data and to keep track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+
+### Navigate to the Django Admin URL
+
+To navigate to the Django Admin URL, you'll need to know the URL for your Django
+project. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Log in to the Django Admin
+
+To log in to the Django Admin, you'll need to know the username and password
+for the Django Admin. You can find these values in the `settings.py` file in
+your Django project.
+
+In the `settings.py` file, you'll see a line that looks like this:
+
+```python
+ADMINS = [
+    ('', ''),
+]
+```
+
+This line tells Django to use the username `admin` and the password ``
+for the Django Admin.
+
+### Navigate to the Django Admin Page
+
+To navigate to the Django Admin page, you'll need to know the URL for the page.
+You can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Make Changes to the Django Admin Page
+
+To make changes to the Django Admin page, you'll need to know the URL for the
+page. You can find the URL by looking at the `urls.py` file in your Django
+project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Save Your Changes
+
+To save your changes, you'll need to know the URL for the page. You can find
+the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+### Repeat Steps 3-5 as Needed
+
+To repeat steps 3-5 as needed, you'll need to know the URL for the page. You
+can find the URL by looking at the `urls.py` file in your Django project.
+
+In the `urls.py` file, you'll see a line that looks like this:
+
+```python
+url(r'^admin/', admin.site.urls),
+```
+
+This line tells Django to serve the Django Admin at the URL `/admin/`.
+
+## Conclusion
+
+The Django Admin is a powerful tool for managing your Django project. It is a
+web-based interface that allows you to create, update, and delete objects in
+your database. It is a great way to manage your project's data and to keep
+track of changes made to it.
+
+To use the Django Admin, you'll need to:
+
+1. Navigate to the Django Admin URL.
+2. Log in to the Django Admin.
+3. Navigate to the appropriate page.
+4. Make changes to the objects on the page.
+5. Save your changes.
+6. Repeat steps 3-5 as needed.
+---
+title: "How to Use the Django Admin"
+date: 2018-07-18
+---
+
+# How to Use the Django Admin
+
+## Overview
+
+The Django Admin

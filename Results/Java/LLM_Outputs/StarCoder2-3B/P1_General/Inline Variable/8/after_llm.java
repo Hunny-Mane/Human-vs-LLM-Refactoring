@@ -1,0 +1,124 @@
+package org.hibernate.search.util.impl.integrationtest.mapper.orm;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import org.hibernate.search.util.impl.integrationtest.mapper.Mapper;
+import org.hibernate.search.util.impl.integrationtest.mapper.MapperConfiguration;
+import org.hibernate.search.util.impl.integrationtest.mapper.MapperConfiguration.Dialect;
+import org.hibernate.search.util.impl.integrationtest.mapper.MapperConfiguration.Database;
+import org.hibernate.search.util.impl.integrationtest.mapper.MapperConfiguration.Database.Configuration;
+import org.hibernate.search.util.impl.integrationtest.mapper.MapperConfiguration.Database.SupportedDatabase;
+
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.SystemUtils;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class MapperTest {
+
+    @Test
+    public void testMapper() throws IOException {
+        MapperConfiguration configuration = MapperConfiguration.from( "org.hibernate.search.integrationtest.orm.mapper.orm"  );
+        Mapper mapper = configuration.mapper();
+        assertNotNull( mapper );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialect()  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectName()  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectClassName()  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName()  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.Dialect"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.orm.mapper.orm", mapper.getDialectImplementationClassName( "org.hibernate.search.integrationtest.orm.mapper.orm.DialectImpl"  )  );
+        assertEquals( "org.hibernate.search.integrationtest.

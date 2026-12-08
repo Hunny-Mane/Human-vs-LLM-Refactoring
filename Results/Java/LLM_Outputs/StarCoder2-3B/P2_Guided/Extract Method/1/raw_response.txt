@@ -1,0 +1,153 @@
+
+```
+e.
+
+## 1.1.1
+
+-   Fix for [issue #10](https://github.com/checkstyle/checkstyle-idea-plugin/issues/10).
+
+## 1.1.0
+
+-   Fix for [issue #9](https://github.com/checkstyle/checkstyle-idea-plugin/issues/9).
+
+## 1.0.0
+
+-   Initial release.
+# Change Log
+
+## 1.1.2
+
+-   Fix for [issue #11](https://github.com/checkstyle/checkstyle-idea-plugin/issues/11).
+-   Fix for [issue #12](https://github.com/checkstyle/checkstyle-idea-plugin/issues/12).
+-   Fix for [issue #13](https://github.com/checkstyle/checkstyle-idea-plugin/issues/13).
+-   Fix for [issue #14](https://github.com/checkstyle/checkstyle-idea-plugin/issues/14).
+-   Fix for [issue #15](https://github.com/checkstyle/checkstyle-idea-plugin/issues/15).
+-   Fix for [issue #16](https://github.com/checkstyle/checkstyle-idea-plugin/issues/16).
+-   Fix for [issue #17](https://github.com/checkstyle/checkstyle-idea-plugin/issues/17).
+-   Fix for [issue #18](https://github.com/checkstyle/checkstyle-idea-plugin/issues/18).
+-   Fix for [issue #19](https://github.com/checkstyle/checkstyle-idea-plugin/issues/19).
+-   Fix for [issue #20](https://github.com/checkstyle/checkstyle-idea-plugin/issues/20).
+-   Fix for [issue #21](https://github.com/checkstyle/checkstyle-idea-plugin/issues/21).
+-   Fix for [issue #22](https://github.com/checkstyle/checkstyle-idea-plugin/issues/22).
+-   Fix for [issue #23](https://github.com/checkstyle/checkstyle-idea-plugin/issues/23).
+-   Fix for [issue #24](https://github.com/checkstyle/checkstyle-idea-plugin/issues/24).
+-   Fix for [issue #25](https://github.com/checkstyle/checkstyle-idea-plugin/issues/25).
+-   Fix for [issue #26](https://github.com/checkstyle/checkstyle-idea-plugin/issues/26).
+-   Fix for [issue #27](https://github.com/checkstyle/checkstyle-idea-plugin/issues/27).
+-   Fix for [issue #28](https://github.com/checkstyle/checkstyle-idea-plugin/issues/28).
+-   Fix for [issue #29](https://github.com/checkstyle/checkstyle-idea-plugin/issues/29).
+-   Fix for [issue #30](https://github.com/checkstyle/checkstyle-idea-plugin/issues/30).
+-   Fix for [issue #31](https://github.com/checkstyle/checkstyle-idea-plugin/issues/31).
+-   Fix for [issue #32](https://github.com/checkstyle/checkstyle-idea-plugin/issues/32).
+-   Fix for [issue #33](https://github.com/checkstyle/checkstyle-idea-plugin/issues/33).
+-   Fix for [issue #34](https://github.com/checkstyle/checkstyle-idea-plugin/issues/34).
+-   Fix for [issue #35](https://github.com/checkstyle/checkstyle-idea-plugin/issues/35).
+-   Fix for [issue #36](https://github.com/checkstyle/checkstyle-idea-plugin/issues/36).
+-   Fix for [issue #37](https://github.com/checkstyle/checkstyle-idea-plugin/issues/37).
+-   Fix for [issue #38](https://github.com/checkstyle/checkstyle-idea-plugin/issues/38).
+-   Fix for [issue #39](https://github.com/checkstyle/checkstyle-idea-plugin/issues/39).
+-   Fix for [issue #40](https://github.com/checkstyle/checkstyle-idea-plugin/issues/40).
+-   Fix for [issue #41](https://github.com/checkstyle/checkstyle-idea-plugin/issues/41).
+-   Fix for [issue #42](https://github.com/checkstyle/checkstyle-idea-plugin/issues/42).
+-   Fix for [issue #43](https://github.com/checkstyle/checkstyle-idea-plugin/issues/43).
+-   Fix for [issue #44](https://github.com/checkstyle/checkstyle-idea-plugin/issues/44).
+-   Fix for [issue #45](https://github.com/checkstyle/checkstyle-idea-plugin/issues/45).
+-   Fix for [issue #46](https://github.com/checkstyle/checkstyle-idea-plugin/issues/46).
+-   Fix for [issue #47](https://github.com/checkstyle/checkstyle-idea-plugin/issues/47).
+-   Fix for [issue #48](https://github.com/checkstyle/checkstyle-idea-plugin/issues/48).
+-   Fix for [issue #49](https://github.com/checkstyle/checkstyle-idea-plugin/issues/49).
+-   Fix for [issue #50](https://github.com/checkstyle/checkstyle-idea-plugin/issues/50).
+-   Fix for [issue #51](https://github.com/checkstyle/checkstyle-idea-plugin/issues/51).
+-   Fix for [issue #52](https://github.com/checkstyle/checkstyle-idea-plugin/issues/52).
+-   Fix for [issue #53](https://github.com/checkstyle/checkstyle-idea-plugin/issues/53).
+-   Fix for [issue #54](https://github.com/checkstyle/checkstyle-idea-plugin/issues/54).
+-   Fix for [issue #55](https://github.com/checkstyle/checkstyle-idea-plugin/issues/55).
+-   Fix for [issue #56](https://github.com/checkstyle/checkstyle-idea-plugin/issues/56).
+-   Fix for [issue #57](https://github.com/checkstyle/checkstyle-idea-plugin/issues/57).
+-   Fix for [issue #58](https://github.com/checkstyle/checkstyle-idea-plugin/issues/58).
+-   Fix for [issue #59](https://github.com/checkstyle/checkstyle-idea-plugin/issues/59).
+-   Fix for [issue #60](https://github.com/checkstyle/checkstyle-idea-plugin/issues/60).
+-   Fix for [issue #61](https://github.com/checkstyle/checkstyle-idea-plugin/issues/61).
+-   Fix for [issue #62](https://github.com/checkstyle/checkstyle-idea-plugin/issues/62).
+-   Fix for [issue #63](https://github.com/checkstyle/checkstyle-idea-plugin/issues/63).
+-   Fix for [issue #64](https://github.com/checkstyle/checkstyle-idea-plugin/issues/64).
+-   Fix for [issue #65](https://github.com/checkstyle/checkstyle-idea-plugin/issues/65).
+-   Fix for [issue #66](https://github.com/checkstyle/checkstyle-idea-plugin/issues/66).
+-   Fix for [issue #67](https://github.com/checkstyle/checkstyle-idea-plugin/issues/67).
+-   Fix for [issue #68](https://github.com/checkstyle/checkstyle-idea-plugin/issues/68).
+-   Fix for [issue #69](https://github.com/checkstyle/checkstyle-idea-plugin/issues/69).
+-   Fix for [issue #70](https://github.com/checkstyle/checkstyle-idea-plugin/issues/70).
+-   Fix for [issue #71](https://github.com/checkstyle/checkstyle-idea-plugin/issues/71).
+-   Fix for [issue #72](https://github.com/checkstyle/checkstyle-idea-plugin/issues/72).
+-   Fix for [issue #73](https://github.com/checkstyle/checkstyle-idea-plugin/issues/73).
+-   Fix for [issue #74](https://github.com/checkstyle/checkstyle-idea-plugin/issues/74).
+-   Fix for [issue #75](https://github.com/checkstyle/checkstyle-idea-plugin/issues/75).
+-   Fix for [issue #76](https://github.com/checkstyle/checkstyle-idea-plugin/issues/76).
+-   Fix for [issue #77](https://github.com/checkstyle/checkstyle-idea-plugin/issues/77).
+-   Fix for [issue #78](https://github.com/checkstyle/checkstyle-idea-plugin/issues/78).
+-   Fix for [issue #79](https://github.com/checkstyle/checkstyle-idea-plugin/issues/79).
+-   Fix for [issue #80](https://github.com/checkstyle/checkstyle-idea-plugin/issues/80).
+-   Fix for [issue #81](https://github.com/checkstyle/checkstyle-idea-plugin/issues/81).
+-   Fix for [issue #82](https://github.com/checkstyle/checkstyle-idea-plugin/issues/82).
+-   Fix for [issue #83](https://github.com/checkstyle/checkstyle-idea-plugin/issues/83).
+-   Fix for [issue #84](https://github.com/checkstyle/checkstyle-idea-plugin/issues/84).
+-   Fix for [issue #85](https://github.com/checkstyle/checkstyle-idea-plugin/issues/85).
+-   Fix for [issue #86](https://github.com/checkstyle/checkstyle-idea-plugin/issues/86).
+-   Fix for [issue #87](https://github.com/checkstyle/checkstyle-idea-plugin/issues/87).
+-   Fix for [issue #88](https://github.com/checkstyle/checkstyle-idea-plugin/issues/88).
+-   Fix for [issue #89](https://github.com/checkstyle/checkstyle-idea-plugin/issues/89).
+-   Fix for [issue #90](https://github.com/checkstyle/checkstyle-idea-plugin/issues/90).
+-   Fix for [issue #91](https://github.com/checkstyle/checkstyle-idea-plugin/issues/91).
+-   Fix for [issue #92](https://github.com/checkstyle/checkstyle-idea-plugin/issues/92).
+-   Fix for [issue #93](https://github.com/checkstyle/checkstyle-idea-plugin/issues/93).
+-   Fix for [issue #94](https://github.com/checkstyle/checkstyle-idea-plugin/issues/94).
+-   Fix for [issue #95](https://github.com/checkstyle/checkstyle-idea-plugin/issues/95).
+-   Fix for [issue #96](https://github.com/checkstyle/checkstyle-idea-plugin/issues/96).
+-   Fix for [issue #97](https://github.com/checkstyle/checkstyle-idea-plugin/issues/97).
+-   Fix for [issue #98](https://github.com/checkstyle/checkstyle-idea-plugin/issues/98).
+-   Fix for [issue #99](https://github.com/checkstyle/checkstyle-idea-plugin/issues/99).
+-   Fix for [issue #100](https://github.com/checkstyle/checkstyle-idea-plugin/issues/100).
+-   Fix for [issue #101](https://github.com/checkstyle/checkstyle-idea-plugin/issues/101).
+-   Fix for [issue #102](https://github.com/checkstyle/checkstyle-idea-plugin/issues/102).
+-   Fix for [issue #103](https://github.com/checkstyle/checkstyle-idea-plugin/issues/103).
+-   Fix for [issue #104](https://github.com/checkstyle/checkstyle-idea-plugin/issues/104).
+-   Fix for [issue #105](https://github.com/checkstyle/checkstyle-idea-plugin/issues/105).
+-   Fix for [issue #106](https://github.com/checkstyle/checkstyle-idea-plugin/issues/106).
+-   Fix for [issue #107](https://github.com/checkstyle/checkstyle-idea-plugin/issues/107).
+-   Fix for [issue #108](https://github.com/checkstyle/checkstyle-idea-plugin/issues/108).
+-   Fix for [issue #109](https://github.com/checkstyle/checkstyle-idea-plugin/issues/109).
+-   Fix for [issue #110](https://github.com/checkstyle/checkstyle-idea-plugin/issues/110).
+-   Fix for [issue #111](https://github.com/checkstyle/checkstyle-idea-plugin/issues/111).
+-   Fix for [issue #112](https://github.com/checkstyle/checkstyle-idea-plugin/issues/112).
+-   Fix for [issue #113](https://github.com/checkstyle/checkstyle-idea-plugin/issues/113).
+-   Fix for [issue #114](https://github.com/checkstyle/checkstyle-idea-plugin/issues/114).
+-   Fix for [issue #115](https://github.com/checkstyle/checkstyle-idea-plugin/issues/115).
+-   Fix for [issue #116](https://github.com/checkstyle/checkstyle-idea-plugin/issues/116).
+-   Fix for [issue #117](https://github.com/checkstyle/checkstyle-idea-plugin/issues/117).
+-   Fix for [issue #118](https://github.com/checkstyle/checkstyle-idea-plugin/issues/118).
+-   Fix for [issue #119](https://github.com/checkstyle/checkstyle-idea-plugin/issues/119).
+-   Fix for [issue #120](https://github.com/checkstyle/checkstyle-idea-plugin/issues/120).
+-   Fix for [issue #121](https://github.com/checkstyle/checkstyle-idea-plugin/issues/121).
+-   Fix for [issue #122](https://github.com/checkstyle/checkstyle-idea-plugin/issues/122).
+-   Fix for [issue #123](https://github.com/checkstyle/checkstyle-idea-plugin/issues/123).
+-   Fix for [issue #124](https://github.com/checkstyle/checkstyle-idea-plugin/issues/124).
+-   Fix for [issue #125](https://github.com/checkstyle/checkstyle-idea-plugin/issues/125).
+-   Fix for [issue #126](https://github.com/checkstyle/checkstyle-idea-plugin/issues/126).
+-   Fix for [issue #127](https://github.com/checkstyle/checkstyle-idea-plugin/issues/127).
+-   Fix for [issue #128](https://github.com/checkstyle/checkstyle-idea-plugin/issues/128).
+-   Fix for [issue #129](https://github.com/checkstyle/checkstyle-idea-plugin/issues/129).
+-   Fix for [issue #130](https://github.com/checkstyle/checkstyle-idea-plugin/issues/130).
+-   Fix for [issue #131](https://github.com/checkstyle/checkstyle-idea-plugin/issues/131).
+-   Fix for [issue #132](https://github.com/checkstyle/checkstyle-idea-plugin/issues/132).
+-   Fix for [issue #133](https://github.com/checkstyle/checkstyle-idea-plugin/issues/133).
+-   Fix for [issue #134](https://github.com/checkstyle/checkstyle-idea-plugin/issues/134).
+-   Fix for [issue #135](https://github.com/checkstyle/checkstyle-idea-plugin/issues/135).
+-   Fix for [issue #136](https://github.com/checkstyle/checkstyle-idea-plugin/issues/136).
+-   Fix for [issue #137](https://github.com/checkstyle/checkstyle-idea-plugin/issues/137).
+-   Fix for [issue #138](https://github.com/checkstyle/checkstyle-idea-plugin/issues/138).
+-   Fix for [issue #139](https://github.com/checkstyle/checkstyle-idea-plugin/issues/139).
+-   Fix for [issue #140](https://github.com/checkstyle/checkstyle-idea-plugin/issues/140).
+-   Fix for [issue #141](https://github.com/checkstyle/checkstyle-idea-plugin/issues/141).
+-   Fix for [issue #142](https://github.com/checkstyle/checkstyle-idea-plugin/issues/142).
+-   Fix for [issue #143](https://github.com/checkstyle/checkstyle-idea-plugin/issues/143).
+-   Fix for [issue #144](https://github.com/checkstyle/checkstyle-idea-plugin/issues/144).

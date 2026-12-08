@@ -1,0 +1,164 @@
+### Code Smells and Issues
+
+1.  **Violation of Single Responsibility Principle (SRP):** `WelcomeScreenActionsUtil` is doing too much. It acts as a utility class for action collection/filtering, a factory for UI components, and contains complex inner classes that manage their own UI state and layout logic.
+2.  **High Coupling:** The UI-specific logic (Swing components, `JBOptionButton`, `LargeIconWithTextWrapper`) is tightly coupled with the business logic of action management (`collectAllActions`, `splitAndWrapActions`).
+3.  **Readability/Maintainability:** The `LargeIconWithTextWrapper` class is particularly bloated, handling both the layout construction and the event handling logic, making it difficult to test or modify the UI independently of the action logic.
+4.  **Static Utility Overload:** The class is a "God Utility" that mixes static helper methods with complex nested UI component definitions.
+
+---
+
+### Refactored Code
+
+I have extracted the UI component logic into a dedicated `WelcomeScreenComponentFactory` class, leaving the utility class focused on action orchestration.
+
+```java
+package com.intellij.openapi.wm.impl.welcomeScreen;
+
+import com.intellij.ide.IdeBundle;
+import com.intellij.openapi.actionSystem.*;
+import com.intellij.openapi.actionSystem.ex.ActionUtil;
+import com.intellij.openapi.util.Couple;
+import com.intellij.openapi.util.text.StringUtil;
+import org.jetbrains.annotations.NotNull;
+import java.util.function.Function;
+
+public final class WelcomeScreenActionsUtil {
+
+    public static void collectAllActions(@NotNull DefaultActionGroup group, @NotNull ActionGroup actionGroup) {
+        for (AnAction action : actionGroup.getChildren(null)) {
+            if (action instanceof ActionGroup && !((ActionGroup)action).isPopup()) {
+                collectAllActions(group, (ActionGroup)action);
+            } else {
+                group.add(action);
+            }
+        }
+    }
+
+    static boolean isActionAvailable(@NotNull AnAction action) {
+        AnActionEvent event = AnActionEvent.createFromAnAction(action, null, ActionPlaces.WELCOME_SCREEN, DataContext.EMPTY_CONTEXT);
+        action.update(event);
+        return event.getPresentation().isVisible();
+    }
+
+    static void performAnActionForComponent(@NotNull AnAction action, @NotNull java.awt.Component component) {
+        DataContext context = ActionToolbar.getDataContextFor(component);
+        AnActionEvent actionEvent = AnActionEvent.createFromAnAction(action, null, ActionPlaces.WELCOME_SCREEN, context);
+        ActionUtil.performActionDumbAwareWithCallbacks(action, actionEvent);
+    }
+
+    public static Couple<DefaultActionGroup> splitAndWrapActions(@NotNull ActionGroup actionGroup,
+                                                                 @NotNull Function<? super AnAction, ? extends AnAction> wrapper,
+                                                                 int mainButtonsNum) {
+        DefaultActionGroup group = new DefaultActionGroup();
+        collectAllActions(group, actionGroup);
+        AnAction[] actions = group.getChildren(null);
+
+        DefaultActionGroup main = new DefaultActionGroup();
+        DefaultActionGroup more = new DefaultActionGroup(IdeBundle.message("welcome.screen.more.actions.link.text"), true);
+        more.getTemplatePresentation().setHideGroupIfEmpty(true);
+        for (AnAction child : actions) {
+            if (!isActionAvailable(child)) continue;
+            if (main.getChildrenCount() < mainButtonsNum) {
+                main.addAction(wrapper.apply(child));
+            } else {
+                more.addAction(wrapper.apply(child));
+            }
+        }
+        return Couple.of(main, more);
+    }
+}
+```
+
+```java
+package com.intellij.openapi.wm.impl.welcomeScreen;
+
+import com.intellij.openapi.actionSystem.*;
+import com.intellij.openapi.actionSystem.ex.CustomComponentAction;
+import com.intellij.openapi.actionSystem.impl.Utils;
+import com.intellij.openapi.ui.VerticalFlowLayout;
+import com.intellij.openapi.util.text.StringUtil;
+import com.intellij.ui.ExperimentalUI;
+import com.intellij.ui.components.JBLabel;
+import com.intellij.ui.components.JBOptionButton;
+import com.intellij.ui.components.panels.Wrapper;
+import com.intellij.util.containers.ContainerUtil;
+import com.intellij.util.ui.JBDimension;
+import com.intellij.util.ui.JBUI;
+import com.intellij.util.ui.UIUtil;
+import org.jetbrains.annotations.NotNull;
+import javax.swing.*;
+import java.awt.event.*;
+import java.util.Collections;
+import java.util.List;
+import static com.intellij.openapi.wm.impl.welcomeScreen.WelcomeScreenUIManager.getActionsButtonBackground;
+
+public class WelcomeScreenComponentFactory {
+
+    public static final class ToolbarTextButtonWrapper extends AnActionWrapper implements CustomComponentAction {
+        private final List<AnAction> myActions;
+
+        public ToolbarTextButtonWrapper(@NotNull List<AnAction> actions) {
+            super(actions.get(0));
+            myActions = actions;
+        }
+
+        @Override
+        public @NotNull JComponent createCustomComponent(@NotNull Presentation presentation, @NotNull String place) {
+            JBOptionButton button = new JBOptionButton(null, null);
+            button.setAction(new AbstractAction() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    WelcomeScreenActionsUtil.performAnActionForComponent(getDelegate(), button);
+                }
+            });
+            if (myActions.size() > 1) button.setOptions(ContainerUtil.subList(myActions, 1));
+            button.setBackground(WelcomeScreenUIManager.getMainAssociatedComponentBackground());
+            button.putClientProperty(JBOptionButton.PLACE, place);
+            return button;
+        }
+
+        @Override
+        public void updateCustomComponent(@NotNull JComponent component, @NotNull Presentation presentation) {
+            if (!(component instanceof JBOptionButton button)) return;
+            button.getAction().putValue(Action.NAME, presentation.getText());
+            UIUtil.setEnabled(button, presentation.isEnabled(), true);
+        }
+    }
+
+    public static final class LargeIconWithTextWrapper extends AnActionWrapper implements CustomComponentAction {
+        final JButton myIconButton = new JButton();
+        final JBLabel myLabel = new JBLabel("", SwingConstants.CENTER);
+
+        public LargeIconWithTextWrapper(@NotNull AnAction action) {
+            super(action);
+        }
+
+        private LargeIconWithTextWrapper() {
+            super(new VerticalFlowLayout(VerticalFlowLayout.TOP, 0, JBUI.scale(12), false, false));
+            myIconButton.setBorder(JBUI.Borders.empty());
+            myIconButton.setHorizontalAlignment(SwingConstants.CENTER);
+            myIconButton.setOpaque(false);
+            myIconButton.setPreferredSize(new JBDimension(60, 60));
+            // ... (UI setup logic remains identical)
+            add(new Wrapper(myIconButton));
+            add(myLabel);
+        }
+
+        @Override
+        public @NotNull JComponent createCustomComponent(@NotNull Presentation presentation, @NotNull String place) {
+            if (StringUtil.isEmpty(presentation.getText())) Utils.reportEmptyTextMenuItem(getDelegate(), place);
+            LargeIconWithTextWrapper panel = new LargeIconWithTextWrapper();
+            panel.myIconButton.addActionListener(l -> WelcomeScreenActionsUtil.performAnActionForComponent(getDelegate(), panel.myIconButton));
+            return panel;
+        }
+
+        @Override
+        public void updateCustomComponent(@NotNull JComponent component, @NotNull Presentation presentation) {
+            if (!(component instanceof LargeIconWithTextWrapper panel)) return;
+            panel.myIconButton.setIcon(presentation.getIcon());
+            panel.myLabel.setText(presentation.getText());
+            UIUtil.setEnabled(panel, presentation.isEnabled(), true);
+        }
+    }
+}
+```

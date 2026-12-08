@@ -1,0 +1,3 @@
+### Code Smells / Issues Identified:
+1. **Ambiguous and Inconsistent Naming:** The method name `executeAndExtract` is ambiguous because it doesn't clearly convey *what* is being extracted or returned, especially when compared to `executeAndExtractReturning` and `performInsertReturning`. 
+2. **Poor Differentiation Between Overloads/Similar Methods:** Having both `executeAndExtract` and `executeAndExtractReturning` is confusing for
